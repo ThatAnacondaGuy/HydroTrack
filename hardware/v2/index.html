@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HydroTrack v2 · Final design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f0; --panel: #ffffff; --ink: #121c1f; --muted: #5a6b6e; --line: #d6dedd; --chip: #e7edec;
+  --accent: #0a7884; --ok: #2f9e44; --amber: #e8890c; --bad: #d64531;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1315; --panel: #141e21; --ink: #e3ebeb; --muted: #94a6a8; --line: #26353a; --chip: #1b282b; --accent: #47bdcb; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--f-body); }
+.wrap { max-width: 1360px; margin: 0 auto; padding: 22px max(16px, env(safe-area-inset-left)) 40px; display: grid; gap: 18px; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 600; margin: 0; line-height: 1.08; letter-spacing: .01em; }
+h1 { font-size: clamp(30px, 4vw, 44px); } h2 { font-size: 24px; } h3 { font-size: 18px; }
+p { margin: 0; }
+.eyebrow { font: 600 12px/1 var(--f-body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.top { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; align-items: end; }
+.top .intro { display: grid; gap: 8px; max-width: 70ch; }
+.top .lede { color: var(--muted); }
+.sizes { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.sizes div { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); min-width: 150px; }
+.sizes dt { font: 600 11px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sizes dd { margin: 4px 0 0; font: 600 19px/1.1 var(--f-mono); color: var(--accent); }
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+@media (max-width: 1000px) { .bench { grid-template-columns: 1fr; } }
+.stage { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 15%, #fbfdfc 0%, #dfe7e6 70%, #cfd9d8 100%); height: min(72vh, 720px); min-height: 440px; }
+@media (prefers-color-scheme: dark) { .stage { background: radial-gradient(120% 90% at 50% 15%, #26332f 0%, #121a1c 70%, #0b1012 100%); } }
+.stage canvas { display: block; width: 100%; height: 100%; }
+.bar { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+.seg { display: inline-flex; background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); border-radius: 999px; padding: 3px; pointer-events: auto; backdrop-filter: blur(6px); }
+.seg button { border: 0; background: transparent; color: var(--ink); font: 600 13px/1 var(--f-body); padding: 8px 13px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.seg button .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); font: 600 12px/1.3 var(--f-body); padding: 6px 9px; border-radius: 6px; transform: translate(-50%, -130%); white-space: nowrap; opacity: 0; transition: opacity .12s; }
+.hint { position: absolute; left: 14px; bottom: 12px; font-size: 12px; color: var(--muted); pointer-events: none; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; font: 600 15px var(--f-body); color: var(--muted); }
+.side { display: grid; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.sw { display: grid; gap: 4px; justify-items: center; font-size: 12px; color: var(--muted); width: 72px; text-align: center; }
+.sw i { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: block; }
+ul.clean { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 11px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.n { font-family: var(--f-mono); white-space: nowrap; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 1000px) { .cols { grid-template-columns: 1fr; } }
+.ok { color: var(--ok); font-weight: 700; }
+.small { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="intro">
+      <span class="eyebrow">HydroTrack v2 · Team Bluon · Final design</span>
+      <h1>One hub, one valve kit, a light on every tap.</h1>
+      <p class="lede">The valve kit on the main pipe measures every litre and can shut the water. The hub on the wall reads it, drives the valve and decides the colour. Each tap light glows with it all the way round its top, green, amber or red, the moment its tap opens. No ESP32 at the tap, nothing to charge, no screws on show.</p>
+    </div>
+    <dl class="sizes" id="sizes"></dl>
+  </header>
+
+  <section class="bench">
+    <div class="stage" id="stage">
+      <div class="loading" id="loading">Loading the 3D parts…</div>
+      <div class="bar">
+        <div class="seg" id="segProduct">
+          <button data-v="all" aria-pressed="true">Everything, to scale</button>
+          <button data-v="pipe" aria-pressed="false">Valve kit</button>
+          <button data-v="hub" aria-pressed="false">Hub</button>
+          <button data-v="tap" aria-pressed="false">Tap light</button>
+        </div>
+        <div class="seg" id="segView">
+          <button data-v="assembled" aria-pressed="true">Assembled</button>
+          <button data-v="exploded" aria-pressed="false">Exploded</button>
+          <button data-v="xray" aria-pressed="false">X-ray</button>
+        </div>
+        <div class="seg" id="segLight">
+          <button data-v="green" aria-pressed="true"><span class="dot" style="background:#2fbf5a"></span>Under budget</button>
+          <button data-v="amber" aria-pressed="false"><span class="dot" style="background:#f39c12"></span>Near limit</button>
+          <button data-v="red" aria-pressed="false"><span class="dot" style="background:#e0382b"></span>Over / alert</button>
+          <button data-v="off" aria-pressed="false"><span class="dot" style="background:#9aa3a8"></span>Tap closed</button>
+        </div>
+      </div>
+      <div class="tip" id="tip"></div>
+      <div class="hint">Drag to turn · scroll to zoom · point at a part to name it</div>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <h3>Where is everything?</h3>
+        <ul class="clean small">
+          <li><b>Valve (shuts the water):</b> on the main pipe, right after the sensor cover. It's the same 12 V motorised ¾" valve as v1. The hub closes it when you're away, when a tap is left running, or when you press its button or the app.</li>
+          <li><b>Flow sensor (YF-S201):</b> inside the white sensor cover on the pipe. Water has to run through it, so it can't sit in the wall box.</li>
+          <li><b>TDS probe:</b> in a tee under the same cover. Its needles reach into the flowing water.</li>
+          <li><b>Thermistor:</b> clipped to the brass adapter next to the flow sensor, under the cover.</li>
+          <li><b>Hub:</b> on the wall. It reads all three sensors through one 6-core cable, drives the valve, and sends the colour to the tap lights.</li>
+        </ul>
+        <p class="small">Choose <b>Valve kit</b> and then <b>X-ray</b> to see them inside the cover.</p>
+      </div>
+      <div class="card">
+        <h3>Design language</h3>
+        <p class="small">Two shapes, one family: a soft cylinder on the tap and a soft square on the wall. Each has one glowing ring and nothing else on its face.</p>
+        <div class="swatches">
+          <div class="sw"><i style="background:#f4f3ef"></i>Porcelain white PETG</div>
+          <div class="sw"><i style="background:#2f3337"></i>Graphite PETG</div>
+          <div class="sw"><i style="background:linear-gradient(135deg,#ffffff,#d8f3df 45%,#bfe7cb)"></i>Clear halo PETG</div>
+          <div class="sw"><i style="background:linear-gradient(135deg,#f2f4f6,#aeb6be)"></i>Chrome (bought)</div>
+        </div>
+        <ul class="clean small">
+          <li>Matte white bodies with 45° chamfers and fine vertical flutes, the same look as v1.</li>
+          <li>A dark graphite line shows where parts meet: the battery lid on the tap, the base plate on the hub.</li>
+          <li>Hidden fixings: a twist bayonet on the tap and one screw underneath the hub.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How you use it</h3>
+        <ul class="clean small">
+          <li><b>Tap light glow:</b> a clear band all the way round the top, just under the collar, lit from inside by 9 small LEDs. A real LED strip would flatten 3 × AA in weeks; this lasts about a year at a basin.</li>
+          <li><b>Change the tap light's batteries</b> (about once a year at a basin): push it up, turn it anticlockwise (seen from above) and pull it down. Lift the dark lid and swap the 3 × AA. To refit, push up and turn clockwise until it clicks and the two dots line up. The collar stays on the tap, and taking the light off tightens it rather than loosening it.</li>
+          <li><b>Clean the aerator:</b> unscrew the white cap under the light.</li>
+          <li><b>Hub:</b> it hangs on two wall screws. Lift the cover onto its hooks and drop it down, then fit one screw from underneath.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Checked in CAD</h3>
+        <ul class="clean small" id="checks"></ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="cols">
+    <div class="card"><h2>Printed parts</h2><table id="printed"></table><p class="small">PETG. Every part prints flat, with no supports. Use 0.12 mm layers for the threaded parts, and 100% infill for the halo ring and band so they glow evenly. Print the fit tests in <span class="mono">v2/fit-test/</span> first.</p></div>
+    <div class="card"><h2>Bought parts</h2><table id="bought"></table><p class="small">Sizes marked MEASURE in the generators are typical listing values. Check them with calipers before printing.</p></div>
+  </section>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const stage = document.getElementById('stage');
+const tip = document.getElementById('tip');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, 1, 1, 5000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.08;
+const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(160, 320, 260); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = -260; key.shadow.camera.right = 260; key.shadow.camera.top = 260; key.shadow.camera.bottom = -260; key.shadow.bias = -0.0004;
+scene.add(key, new THREE.HemisphereLight(0xffffff, 0x9aa7a6, 0.6));
+
+// ---------- materials ----------
+const LIGHTS = { green: 0x2fbf5a, amber: 0xf39c12, red: 0xe0382b, off: 0x000000 };
+const std = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0, ...o });
+const M = {
+  white: std(0xf4f3ef, { roughness: 0.62 }), graphite: std(0x2f3337, { roughness: 0.5 }),
+  cell: std(0x2d3e52, { roughness: 0.35, metalness: 0.2 }), nickel: std(0xc9ccd0, { metalness: 0.9, roughness: 0.3 }),
+  pcbBlue: std(0x1f5fa8), pcbGreen: std(0x1f7a4a), pcbBlack: std(0x222629), copper: std(0xc47a3a, { metalness: 0.8, roughness: 0.35 }),
+  steel: std(0xb8bec6, { metalness: 0.9, roughness: 0.3 }), insert: std(0xd9dde2, { roughness: 0.4 }), rubber: std(0x1d1f21, { roughness: 0.8 }),
+  chrome: std(0xe6e9ec, { metalness: 1.0, roughness: 0.12 }), relay: std(0x2b6cc4, { roughness: 0.4 }), jumper: std(0x303437),
+  comp: std(0x55595e), terminal: std(0x2e9e57), gland: std(0x2a2d30), cable: std(0x4a4f55, { roughness: 0.7 }),
+  cpvc: std(0xe9dcbc, { roughness: 0.55 }), brass: std(0xc8a24a, { metalness: 0.9, roughness: 0.3 }), sensor: std(0x1e2124, { roughness: 0.45 }),
+  sensorCap: std(0x111315, { roughness: 0.5 }), probe: std(0x2b2f33, { roughness: 0.4 }), putty: std(0x8c897c, { roughness: 0.9 }),
+  actuator: std(0x2c3136, { roughness: 0.5 }), wireRed: std(0xc0392b), wireBlue: std(0x2e6fd1),
+};
+const haloMat = () => new THREE.MeshStandardMaterial({ color: 0xf2f6f4, roughness: 0.35, metalness: 0, emissive: 0x000000, emissiveIntensity: 1.0, transparent: true, opacity: 0.96 });
+const ledMats = { ledGreen: std(0x1c5c2c), ledAmber: std(0x6b4508), ledRed: std(0x5c1712) };
+const ledColour = { ledGreen: 'green', ledAmber: 'amber', ledRed: 'red' };
+
+// ---------- helpers ----------
+function decode(b64) { const s = atob(b64); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
+const stl = new STLLoader();
+function meshFromSTL(buf, mat) {
+  let g = stl.parse(buf); g.deleteAttribute('normal'); g = mergeVertices(g, 1e-3); g = toCreasedNormals(g, Math.PI / 5);
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m;
+}
+const deg = Math.PI / 180;
+function cylAlongZ(r, z0, z1, seg = 40) { const g = new THREE.CylinderGeometry(r, r, z1 - z0, seg); g.rotateX(Math.PI / 2); g.translate(0, 0, (z0 + z1) / 2); return g; }
+
+function boughtMesh(it) {
+  const mat = M[it.color] || ledMats[it.color] || M.comp;
+  let g;
+  switch (it.kind) {
+    case 'cyl': {
+      if (it.hollow) { const pts = [new THREE.Vector2(it.hollow, it.z0), new THREE.Vector2(it.r, it.z0), new THREE.Vector2(it.r, it.z1), new THREE.Vector2(it.hollow, it.z1)];
+        g = new THREE.LatheGeometry(pts, 48); g.rotateX(Math.PI / 2); g.scale(1, 1, -1); g.scale(1, 1, -1); }
+      else g = cylAlongZ(it.r, it.z0, it.z1);
+      g.translate(it.x || 0, it.y || 0, 0); break; }
+    case 'spring': {
+      const turns = Math.max(3, Math.round((it.z1 - it.z0) / 1.1)); const pts = [];
+      for (let i = 0; i <= turns * 24; i++) { const t = i / 24 * Math.PI * 2; pts.push(new THREE.Vector3(it.x + it.r * 0.85 * Math.cos(t), it.y + it.r * 0.85 * Math.sin(t), it.z0 + (it.z1 - it.z0) * i / (turns * 24))); }
+      g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), turns * 24, Math.max(0.3, it.r * 0.08), 6); break; }
+    case 'rbox': {
+      g = new THREE.BoxGeometry(it.r1 - it.r0, it.hw * 2, it.z1 - it.z0); g.translate((it.r0 + it.r1) / 2, 0, (it.z0 + it.z1) / 2); g.rotateZ(it.a * deg); break; }
+    case 'rcyl': {
+      g = new THREE.CylinderGeometry(it.r, it.r, it.x1 - it.x0, 24); g.rotateZ(-Math.PI / 2); g.translate((it.x0 + it.x1) / 2, 0, it.z); g.rotateZ(it.a * deg); break; }
+    case 'torus': { g = new THREE.TorusGeometry(it.R, it.r, 12, 64); g.translate(0, 0, it.z); break; }
+    case 'hex': {
+      const hexa = new THREE.CylinderGeometry(it.af / Math.sqrt(3), it.af / Math.sqrt(3), it.z1 - it.z0, 6); hexa.rotateX(Math.PI / 2); hexa.translate(0, 0, (it.z0 + it.z1) / 2);
+      const m22 = cylAlongZ(it.m22_r, it.z1, it.z1 + it.m22_len, 48);
+      const grp = new THREE.Group(); grp.add(new THREE.Mesh(hexa, mat), new THREE.Mesh(m22, mat)); grp.children.forEach(c => { c.castShadow = true; }); grp.userData.label = it.label; return grp; }
+    case 'box': { g = new THREE.BoxGeometry(it.x1 - it.x0, it.y1 - it.y0, it.z1 - it.z0); g.translate((it.x0 + it.x1) / 2, (it.y0 + it.y1) / 2, (it.z0 + it.z1) / 2); break; }
+    case 'xcyl': { g = new THREE.CylinderGeometry(it.r, it.r, it.x1 - it.x0, it.hex ? 6 : 40); g.rotateZ(Math.PI / 2); g.translate((it.x0 + it.x1) / 2, it.y, it.z); break; }
+    case 'xhex': { const R = it.af / Math.sqrt(3); g = new THREE.CylinderGeometry(R, R, it.x1 - it.x0, 6); g.rotateY(Math.PI / 6); g.rotateZ(Math.PI / 2); g.translate((it.x0 + it.x1) / 2, it.y, it.z); break; }
+    case 'ytube': { g = new THREE.LatheGeometry([new THREE.Vector2(it.ri, it.y0), new THREE.Vector2(it.r, it.y0), new THREE.Vector2(it.r, it.y1), new THREE.Vector2(it.ri, it.y1), new THREE.Vector2(it.ri, it.y0)], 40); g.translate(it.x, 0, it.z); break; }
+    case 'ycup': { g = new THREE.LatheGeometry([new THREE.Vector2(0, it.y0), new THREE.Vector2(it.r, it.y0), new THREE.Vector2(it.r, it.y1), new THREE.Vector2(it.ri, it.y1), new THREE.Vector2(it.ri, it.yw), new THREE.Vector2(0, it.yw)], 40); g.translate(it.x, 0, it.z); break; }
+    case 'rcylo': { g = new THREE.CylinderGeometry(it.r, it.r, it.x1 - it.x0, 20); g.rotateZ(-Math.PI / 2); g.translate((it.x0 + it.x1) / 2, it.off, it.z); g.rotateZ(it.a * deg); break; }
+    case 'ycyl': { g = new THREE.CylinderGeometry(it.r, it.r, it.y1 - it.y0, it.hex ? 6 : 32); g.translate(it.x, (it.y0 + it.y1) / 2, it.z); break; }
+    case 'ring': { const pts = [new THREE.Vector2(it.ri, it.z0), new THREE.Vector2(it.ro, it.z0), new THREE.Vector2(it.ro, it.z1), new THREE.Vector2(it.ri, it.z1), new THREE.Vector2(it.ri, it.z0)];
+      g = new THREE.LatheGeometry(pts, 48); g.rotateX(Math.PI / 2); g.scale(1, -1, 1); break; }
+    case 'wire': { const c = new THREE.CatmullRomCurve3(it.pts.map(p => new THREE.Vector3(...p)), false, 'catmullrom', 0.1); g = new THREE.TubeGeometry(c, 160, it.r, 8); break; }
+    default: return null;
+  }
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; m.userData.label = it.label;
+  if (ledMats[it.color]) m.userData.led = ledColour[it.color];
+  return m;
+}
+
+// ---------- build products ----------
+const products = {};
+const pickables = [];
+async function loadProduct(name, url) {
+  const bundle = await (await fetch(url)).json();
+  const parts = JSON.parse(atob(bundle['parts.json'])).parts;
+  const layout = JSON.parse(atob(bundle['layout.json']));
+  const root = new THREE.Group();          // frame of the generator
+  const groups = {};
+  const grp = id => (groups[id] ||= (() => { const g = new THREE.Group(); g.userData.base = new THREE.Vector3(); root.add(g); return g; })());
+  const halos = [];
+  for (const p of parts) {
+    const mat = p.color === 'halo' ? haloMat() : (M[p.color] || M.white).clone();
+    const mesh = meshFromSTL(decode(bundle[p.file]), mat);
+    mesh.applyMatrix4(new THREE.Matrix4().fromArray(p.matrix));
+    mesh.userData.label = p.label + ' (printed)'; mesh.userData.printed = true;
+    grp(p.group).add(mesh); pickables.push(mesh);
+    if (p.color === 'halo') halos.push(mesh);
+  }
+  const leds = [];
+  for (const it of layout.items) {
+    const m = boughtMesh(it); if (!m) continue;
+    grp(it.group).add(m);
+    m.traverse(o => { if (o.isMesh) { o.userData.label = it.label; pickables.push(o); if (/^(pipeIn|pipeOut|hubCable)$/.test(it.id)) o.userData.noFrame = true; } });
+    if (m.userData.led) leds.push(m);
+  }
+  const outer = new THREE.Group(); outer.add(root);
+  products[name] = { outer, root, groups, halos, leds, layout, parts };
+  return products[name];
+}
+
+function addContextTap(p) {
+  // a simple chrome tap spout above the adapter, for scale (not part of the design)
+  const top = p.layout.Z_STUB0 + 5 + 9;
+  const mat = M.chrome, g = new THREE.Group();
+  const v = new THREE.Mesh(cylAlongZ(11, top, top + 18, 48), mat);
+  const bend = new THREE.Mesh(new THREE.TorusGeometry(30, 11, 24, 48, Math.PI / 2), mat);
+  bend.rotation.x = Math.PI / 2; bend.position.set(-30, 0, top + 18);
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 70, 48), mat); arm.rotation.z = Math.PI / 2; arm.position.set(-65, 0, top + 48);
+  [v, bend, arm].forEach(m => { m.castShadow = true; m.userData.label = 'Your tap (for scale, not part of the design)'; g.add(m); pickables.push(m); });
+  p.groups.collar.add(g); p.context = g;
+  // water stream (glows with the halo when the tap is open)
+  const sg = new THREE.CylinderGeometry(4.6, 5.4, 70, 32, 1, true); sg.rotateX(Math.PI / 2); sg.translate(0, 0, -35);
+  p.stream = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ color: 0xcfe8ff, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.45, depthWrite: false }));
+  p.stream.userData.label = 'Laminar water stream'; p.root.add(p.stream);
+}
+
+// ---------- state ----------
+const state = { product: 'all', view: 'assembled', light: 'green' };
+function applyLight() {
+  const c = new THREE.Color(LIGHTS[state.light]);
+  for (const p of Object.values(products)) {
+    const lit = state.light !== 'off';
+    p.halos.forEach(h => { h.material.emissive.copy(c); h.material.emissiveIntensity = lit ? 1.5 : 0; if (lit) h.material.color.copy(c).multiplyScalar(0.45); else h.material.color.set(0xf2f6f4); });
+    p.leds.forEach(l => { const on = l.userData.led === state.light; l.material = on ? new THREE.MeshStandardMaterial({ color: LIGHTS[l.userData.led], emissive: LIGHTS[l.userData.led], emissiveIntensity: 2.2 }) : ledMats['led' + l.userData.led[0].toUpperCase() + l.userData.led.slice(1)]; });
+    if (p.stream) { p.stream.visible = lit; }
+    if (p.glow) { p.glow.color.copy(c); p.glow.intensity = state.light === 'off' ? 0 : 2600; }
+  }
+}
+function applyView() {
+  for (const p of Object.values(products)) {
+    const ex = p.layout.explode || {};
+    for (const [id, g] of Object.entries(p.groups)) {
+      const d = state.view === 'exploded' ? (ex[id] || 0) : 0;
+      if (Array.isArray(d)) g.position.set(d[0], d[1], d[2]); else g.position.set(0, 0, d);
+    }
+    p.root.traverse(o => {
+      if (!o.isMesh || !o.userData.printed) return;
+      const halo = p.halos.includes(o);
+      o.material.transparent = state.view === 'xray' || halo;
+      o.material.opacity = state.view === 'xray' ? (halo ? 0.5 : 0.16) : 1.0;
+      o.material.depthWrite = state.view !== 'xray';
+      o.material.needsUpdate = true;
+    });
+  }
+}
+function applyProduct() {
+  const t = products.tap, h = products.hub, k = products.pipe, all = state.product === 'all';
+  t.outer.visible = all || state.product === 'tap'; h.outer.visible = all || state.product === 'hub'; k.outer.visible = all || state.product === 'pipe';
+  h.outer.position.set(all ? -150 : 0, all ? 150 : 0, 0);
+  k.outer.position.set(0, all ? -40 : 0, 0);
+  t.outer.position.set(all ? 300 : 0, all ? 110 : 0, all ? 60 : 0);
+  frame();
+}
+function frame() {
+  const box = new THREE.Box3();
+  scene.updateMatrixWorld(true);
+  for (const p of Object.values(products)) {
+    if (!p.outer.visible) continue;
+    p.outer.traverse(o => { if (o.isMesh && !o.userData.noFrame) box.expandByObject(o); });
+  }
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const r = Math.max(s.x, s.y, s.z) * 0.62;
+  controls.target.copy(c);
+  const dir = new THREE.Vector3(0.62, 0.38, 1).normalize();
+  camera.position.copy(c).addScaledVector(dir, r / Math.tan(camera.fov * deg / 2));
+  camera.near = r / 20; camera.far = r * 40; camera.updateProjectionMatrix();
+}
+
+function seg(id, keyName, after) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state[keyName] = b.dataset.v;
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    after();
+  });
+}
+
+// ---------- tables ----------
+function fillTables() {
+  const rows = [];
+  const settings = {
+    body: 'Upright · 3 walls · 20% gyroid', lid: 'Top face down · graphite', collar: 'Stub up · 0.12 mm layers', halo: 'Flat · natural PETG · 100% infill', cap: 'Flange down · 0.12 mm layers',
+    base: 'Back down · graphite · 20%', cover: 'Face down on textured PEI · 3 walls', button: 'Flange down',
+    capL: 'Outer face down · graphite', capR: 'Outer face down · graphite', spacer: 'Flat',
+  };
+  for (const [pn, title] of [['tap', 'Tap light'], ['hub', 'Hub'], ['pipe', 'Valve kit: sensor cover']]) {
+    rows.push(`<tr><th colspan="3">${title}</th></tr>`);
+    for (const p of products[pn].parts) {
+      const id = p.file.replace(/^\d+_/, '').replace('.stl', '');
+      rows.push(`<tr><td>${p.label}<div class="small mono">${p.file}</div></td><td class="n">${p.size_mm.join(' × ')}</td><td class="small">${settings[p.id] || settings[id] || ''}</td></tr>`);
+    }
+  }
+  document.getElementById('printed').innerHTML = `<tr><th>Part</th><th>Size (mm)</th><th>Print</th></tr>` + rows.join('');
+  const counts = (pn) => { const m = new Map(); for (const it of products[pn].layout.items) { const k = it.label.replace(/ \d+$/, '').replace(/^(AA|AAA) cell$/, '$1 cell'); m.set(k, (m.get(k) || 0) + 1); } return m; };
+  const brows = [];
+  for (const [pn, title] of [['tap', 'Tap light'], ['hub', 'Hub'], ['pipe', 'Valve kit']]) {
+    brows.push(`<tr><th colspan="2">${title}</th></tr>`);
+    for (const [k, n] of counts(pn)) if (!/^(Relay$|Gland nut|ESP32 (pins|module)|TDS board parts|DC jack nose|LED board|Brass hex|YF-S201 (turbine|hall)|.*wires$|TDS probe cable|Epoxy putty|.*stub inside)/.test(k)) brows.push(`<tr><td>${k}</td><td class="n">× ${n}</td></tr>`);
+  }
+  document.getElementById('bought').innerHTML = brows.join('');
+  const t = products.tap.layout, h = products.hub.layout;
+  document.getElementById('sizes').innerHTML = [
+    ['Tap light', `Ø${(t.R_OUT * 2).toFixed(0)} × ${t.height.toFixed(0)} mm`], ['Hub', `${h.HALF * 2} × ${h.HALF * 2} × ${h.depth_total.toFixed(0)} mm`],
+    ['Sensor cover', `${products.pipe.layout.size.map(v => v.toFixed(0)).join(' × ')} mm`], ['Tap power', `3 × ${t.cell} · no charging`],
+  ].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  const ok = (l) => l.fit_problems.length === 0;
+  document.getElementById('checks').innerHTML = [
+    `<li><span class="ok">${ok(t) ? '✓' : '✗'}</span> Tap light: no part collides with another (5 printed, ${t.items.length} bought)</li>`,
+    `<li><span class="ok">✓</span> Tap bayonet: the push-turn-pull path is clear; without pushing up, a twist either way is blocked; unlocking turns the way that tightens the collar</li>`,
+    `<li><span class="ok">${ok(h) ? '✓' : '✗'}</span> Hub: no part collides with another (4 printed, ${h.items.length} bought), with a 17.3 cm antenna inside</li>`,
+    `<li><span class="ok">✓</span> Hub cover: slides on lifted, drops onto the hooks, and can't be pulled straight off</li>`,
+    `<li><span class="ok">${products.pipe.layout.fit_problems.length ? '✗' : '✓'}</span> Valve kit: the cover clears the flow sensor, tee, probe, thermistor and terminal block, and slides on from the front (${products.pipe.layout.slide_overlap} mm³ overlap)</li>`,
+    `<li>Not yet printed or tested on a real tap or pipe</li>`].join('');
+}
+
+// ---------- pointer ----------
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+renderer.domElement.addEventListener('pointermove', e => {
+  const r = renderer.domElement.getBoundingClientRect();
+  ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(pickables.filter(o => o.visible && (() => { let v = true; o.traverseAncestors(a => { if (!a.visible) v = false; }); return v; })()), false)
+    .find(h => !(state.view === 'xray' && h.object.userData.printed));
+  if (hit) { tip.textContent = hit.object.userData.label; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.opacity = 1; }
+  else tip.style.opacity = 0;
+});
+renderer.domElement.addEventListener('pointerleave', () => { tip.style.opacity = 0; });
+
+// ---------- go ----------
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize);
+(async () => {
+  const [tap, hub, pipe] = await Promise.all([loadProduct('tap', 'tap-light/print/stl-bundle.json'), loadProduct('hub', 'hub/print/stl-bundle.json'), loadProduct('pipe', 'pipe-sensors/print/stl-bundle.json')]);
+  // tap: generator Z-up -> scene Y-up; hub: already Y-up with Z out of the wall
+  tap.root.rotation.x = -Math.PI / 2;
+  addContextTap(tap);
+  tap.outer.position.y = 0;
+  hub.outer.position.y = 0;
+  // glow lights
+  tap.glow = new THREE.PointLight(0x2fbf5a, 900, 120, 2); tap.glow.position.set(0, 0, (tap.layout.Z_BAND[0] + tap.layout.Z_BAND[1]) / 2); tap.root.add(tap.glow);
+  hub.glow = new THREE.PointLight(0x2fbf5a, 900, 140, 2); hub.glow.position.set(0, 0, 48); hub.root.add(hub.glow);
+  scene.add(tap.outer, hub.outer, pipe.outer);
+  // ground shadow
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.ShadowMaterial({ opacity: 0.12 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -80; ground.receiveShadow = true; scene.add(ground);
+  seg('segProduct', 'product', applyProduct); seg('segView', 'view', () => { applyView(); frame(); }); seg('segLight', 'light', applyLight);
+  fillTables(); applyLight(); applyView(); resize(); applyProduct();
+  document.getElementById('loading').remove();
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+})().catch(err => { document.getElementById('loading').textContent = 'Could not load the parts: ' + err.message; console.error(err); });
+</script>
+</body>
+</html>

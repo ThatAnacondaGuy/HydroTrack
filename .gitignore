@@ -1,3 +1,4 @@
 __pycache__/
 .DS_Store
 hardware/firmware/valve_box/secrets.h
+hardware/firmware/hub_v2/secrets.h

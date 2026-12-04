@@ -5,6 +5,8 @@
 | `calibration_logger/` | ESP32-S3 DevKitC-1 | Bucket-and-scale runs to calibrate the flow sensor (bench rig) |
 | `tap_device/` | ESP32-S3 DevKitC-1 | The tap device: litres, temperature, TDS, halo, alerts, UV-C, battery saving |
 | `valve_box/` | ESP32 DevKit V1 | The valve box on the main pipe: valve control, auto-close, phone page, MQTT |
+| `hub_v2/` | ESP32 DevKit V1 | Version 2 hub: the v1 valve control, away mode and auto-close, plus whole-home flow, TDS and temperature, a night leak check, and the 433 MHz colour for the ESP32-free tap lights. Phone page; MQTT optional |
+| `electrode_test/` | ESP32-S3 DevKitC-1 | Version 2 test T1: two screws in a tube sense water; prints which pull-down resistor the battery tap unit needs. Wiring: `wiring/electrode_test_step_by_step.svg` |
 
 The tap devices and the valve box talk over **ESP-NOW**, a direct radio link
 between ESP32 boards that needs no router. The format is in `ht_protocol.h`; the

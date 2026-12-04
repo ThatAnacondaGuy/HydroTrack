@@ -1,0 +1,381 @@
+{
+ "product": "hub",
+ "HALF": 60.0,
+ "depth_total": 42.0,
+ "Z_FRONT": 39.0,
+ "BASE_T": 3.0,
+ "explode": {
+  "base": -24.0,
+  "cover": 40.0,
+  "halo": 62.0,
+  "button": 76.0
+ },
+ "items": [
+  {
+   "id": "relay",
+   "label": "2-channel 5 V relay module",
+   "kind": "box",
+   "x0": -54.0,
+   "x1": -16.0,
+   "y0": -32.25,
+   "y1": 17.25,
+   "z0": 5.0,
+   "z1": 6.6,
+   "color": "pcbBlue",
+   "group": "base"
+  },
+  {
+   "id": "relayCube-1",
+   "label": "Relay",
+   "kind": "box",
+   "x0": -52.0,
+   "x1": -37.0,
+   "y0": -4.5,
+   "y1": 14.5,
+   "z0": 6.6,
+   "z1": 23.5,
+   "color": "relay",
+   "group": "base"
+  },
+  {
+   "id": "relayCube1",
+   "label": "Relay",
+   "kind": "box",
+   "x0": -33.0,
+   "x1": -18.0,
+   "y0": -4.5,
+   "y1": 14.5,
+   "z0": 6.6,
+   "z1": 23.5,
+   "color": "relay",
+   "group": "base"
+  },
+  {
+   "id": "relayTerm",
+   "label": "Relay screw terminals",
+   "kind": "box",
+   "x0": -51.0,
+   "x1": -19.0,
+   "y0": -32.5,
+   "y1": -22.5,
+   "z0": 6.6,
+   "z1": 16.6,
+   "color": "terminal",
+   "group": "base"
+  },
+  {
+   "id": "esp32",
+   "label": "ESP32 DevKit V1",
+   "kind": "box",
+   "x0": 26.0,
+   "x1": 54.5,
+   "y0": -30.0,
+   "y1": 21.799999999999997,
+   "z0": 5.0,
+   "z1": 6.6,
+   "color": "pcbBlack",
+   "group": "base"
+  },
+  {
+   "id": "espHeaders",
+   "label": "ESP32 pins + jumper housings",
+   "kind": "box",
+   "x0": 27.0,
+   "x1": 53.5,
+   "y0": -27.0,
+   "y1": 11.799999999999997,
+   "z0": 6.6,
+   "z1": 24.1,
+   "color": "jumper",
+   "group": "base",
+   "hollowx": 20.0
+  },
+  {
+   "id": "espModule",
+   "label": "ESP32 module shield",
+   "kind": "box",
+   "x0": 32.0,
+   "x1": 48.5,
+   "y0": 3.799999999999997,
+   "y1": 20.799999999999997,
+   "z0": 6.6,
+   "z1": 9.8,
+   "color": "steel",
+   "group": "base"
+  },
+  {
+   "id": "tds",
+   "label": "DFRobot TDS board",
+   "kind": "box",
+   "x0": -21.0,
+   "x1": 21.0,
+   "y0": 22.0,
+   "y1": 54.0,
+   "z0": 4.0,
+   "z1": 5.6,
+   "color": "pcbBlue",
+   "group": "base"
+  },
+  {
+   "id": "tdsComp",
+   "label": "TDS board parts",
+   "kind": "box",
+   "x0": -17.0,
+   "x1": 17.0,
+   "y0": 26.0,
+   "y1": 50.0,
+   "z0": 5.6,
+   "z1": 10.6,
+   "color": "comp",
+   "group": "base"
+  },
+  {
+   "id": "buck",
+   "label": "MP1584 step-down 12 V \u2192 5 V",
+   "kind": "box",
+   "x0": -50.0,
+   "x1": -28.0,
+   "y0": 26.0,
+   "y1": 43.0,
+   "z0": 0.0,
+   "z1": 4.0,
+   "color": "pcbBlue",
+   "group": "base"
+  },
+  {
+   "id": "tx",
+   "label": "STX882 433 MHz transmitter",
+   "kind": "box",
+   "x0": 30.0,
+   "x1": 45.2,
+   "y0": 26.0,
+   "y1": 38.0,
+   "z0": 0.0,
+   "z1": 4.0,
+   "color": "pcbGreen",
+   "group": "base"
+  },
+  {
+   "id": "antenna",
+   "label": "Antenna wire, 17.3 cm (quarter wave)",
+   "kind": "wire",
+   "pts": [
+    [
+     38.0,
+     38.0,
+     3.0
+    ],
+    [
+     40.0,
+     47.0,
+     16.0
+    ],
+    [
+     30.0,
+     55.6,
+     16.0
+    ],
+    [
+     -38.0,
+     55.6,
+     16.0
+    ],
+    [
+     -50.0,
+     50.6,
+     16.0
+    ],
+    [
+     -56.3,
+     40.0,
+     16.0
+    ],
+    [
+     -56.3,
+     -11.0,
+     16.0
+    ]
+   ],
+   "r": 0.6,
+   "color": "copper",
+   "group": "base"
+  },
+  {
+   "id": "term5",
+   "label": "Terminal block, 5-way: valve",
+   "kind": "box",
+   "x0": -46.0,
+   "x1": -20.6,
+   "y0": -42.0,
+   "y1": -34.0,
+   "z0": 0.0,
+   "z1": 11.0,
+   "color": "terminal",
+   "group": "base"
+  },
+  {
+   "id": "term6",
+   "label": "Terminal block, 6-way: flow, thermistor, TDS probe",
+   "kind": "box",
+   "x0": 14.0,
+   "x1": 44.480000000000004,
+   "y0": -42.0,
+   "y1": -34.0,
+   "z0": 0.0,
+   "z1": 11.0,
+   "color": "terminal",
+   "group": "base"
+  },
+  {
+   "id": "glandValve",
+   "label": "PG7 cable gland (valve cable)",
+   "kind": "ycyl",
+   "r": 7.5,
+   "y0": -54.6,
+   "y1": -45.6,
+   "x": -26.0,
+   "z": 14.0,
+   "color": "gland",
+   "group": "base"
+  },
+  {
+   "id": "glandValveNut",
+   "label": "Gland nut",
+   "kind": "ycyl",
+   "r": 9.5,
+   "y0": -65.0,
+   "y1": -60.0,
+   "x": -26.0,
+   "z": 14.0,
+   "color": "gland",
+   "group": "base",
+   "hex": true
+  },
+  {
+   "id": "glandValveCable",
+   "label": "Valve cable",
+   "kind": "ycyl",
+   "r": 3.0,
+   "y0": -105.0,
+   "y1": -65.0,
+   "x": -26.0,
+   "z": 14.0,
+   "color": "cable",
+   "group": "base"
+  },
+  {
+   "id": "jack",
+   "label": "DC jack 5.5 \u00d7 2.1 (12 V in)",
+   "kind": "ycyl",
+   "r": 5.5,
+   "y0": -57.6,
+   "y1": -43.6,
+   "x": 0.0,
+   "z": 14.0,
+   "color": "pcbBlack",
+   "group": "base"
+  },
+  {
+   "id": "jackNose",
+   "label": "DC jack nose",
+   "kind": "ycyl",
+   "r": 3.8,
+   "y0": -62.5,
+   "y1": -57.6,
+   "x": 0.0,
+   "z": 14.0,
+   "color": "pcbBlack",
+   "group": "base",
+   "sleeve": true
+  },
+  {
+   "id": "glandSensors",
+   "label": "PG7 cable gland (sensor cable)",
+   "kind": "ycyl",
+   "r": 7.5,
+   "y0": -54.6,
+   "y1": -45.6,
+   "x": 26.0,
+   "z": 14.0,
+   "color": "gland",
+   "group": "base"
+  },
+  {
+   "id": "glandSensorsNut",
+   "label": "Gland nut",
+   "kind": "ycyl",
+   "r": 9.5,
+   "y0": -65.0,
+   "y1": -60.0,
+   "x": 26.0,
+   "z": 14.0,
+   "color": "gland",
+   "group": "base",
+   "hex": true
+  },
+  {
+   "id": "glandSensorsCable",
+   "label": "Sensor cable",
+   "kind": "ycyl",
+   "r": 3.0,
+   "y0": -105.0,
+   "y1": -65.0,
+   "x": 26.0,
+   "z": 14.0,
+   "color": "cable",
+   "group": "base"
+  },
+  {
+   "id": "btnpcb",
+   "label": "Button perfboard",
+   "kind": "box",
+   "x0": -17.0,
+   "x1": 17.0,
+   "y0": -17.0,
+   "y1": 17.0,
+   "z0": 28.0,
+   "z1": 29.6,
+   "color": "pcbGreen",
+   "group": "cover"
+  },
+  {
+   "id": "ring8",
+   "label": "WS2812B 8-LED ring",
+   "kind": "ring",
+   "ro": 16.0,
+   "ri": 9.0,
+   "z0": 29.6,
+   "z1": 32.800000000000004,
+   "color": "pcbBlack",
+   "group": "cover"
+  },
+  {
+   "id": "switch",
+   "label": "Tactile switch 12 \u00d7 12",
+   "kind": "box",
+   "x0": -6.0,
+   "x1": 6.0,
+   "y0": -6.0,
+   "y1": 6.0,
+   "z0": 29.6,
+   "z1": 34.6,
+   "color": "pcbBlack",
+   "group": "cover"
+  },
+  {
+   "id": "screw",
+   "label": "M3 \u00d7 10 screw (hidden, from below)",
+   "kind": "ycyl",
+   "r": 1.5,
+   "y0": -59.8,
+   "y1": -49.6,
+   "x": 0.0,
+   "z": 27.0,
+   "color": "steel",
+   "group": "base",
+   "screw": true
+  }
+ ],
+ "printed_cm3": 125.6,
+ "fit_problems": []
+}

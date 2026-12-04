@@ -1,0 +1,160 @@
+{
+ "units": "mm",
+ "parts": [
+  {
+   "id": "body",
+   "file": "01_body.stl",
+   "label": "Body: bore, battery wells, pockets, bayonet nose",
+   "color": "white",
+   "group": "body",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.8,
+    1.0
+   ],
+   "volume_cm3": 90.32,
+   "size_mm": [
+    54.0,
+    54.0,
+    80.7
+   ]
+  },
+  {
+   "id": "lid",
+   "file": "02_battery_lid.stl",
+   "label": "Battery lid (graphite)",
+   "color": "graphite",
+   "group": "lid",
+   "matrix": [
+    1.0,
+    -0.0,
+    -0.0,
+    0.0,
+    0.0,
+    -1.0,
+    -0.0,
+    0.0,
+    0.0,
+    -0.0,
+    -1.0,
+    0.0,
+    0.0,
+    -0.0,
+    73.8,
+    1.0
+   ],
+   "volume_cm3": 2.82,
+   "size_mm": [
+    47.8,
+    47.8,
+    4.4
+   ]
+  },
+  {
+   "id": "collar",
+   "file": "03_collar.stl",
+   "label": "Collar: G\u00bd stub + bayonet socket",
+   "color": "white",
+   "group": "collar",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    73.8,
+    1.0
+   ],
+   "volume_cm3": 20.31,
+   "size_mm": [
+    54.0,
+    54.0,
+    20.8
+   ]
+  },
+  {
+   "id": "halo",
+   "file": "04_halo_band.stl",
+   "label": "Halo band, 360\u00b0 at the top (natural PETG, 100% infill)",
+   "color": "halo",
+   "group": "halo",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    63.22,
+    1.0
+   ],
+   "volume_cm3": 2.83,
+   "size_mm": [
+    54.0,
+    54.0,
+    10.0
+   ]
+  },
+  {
+   "id": "cap",
+   "file": "05_outlet_cap.stl",
+   "label": "Outlet cap (holds the laminar insert)",
+   "color": "white",
+   "group": "cap",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "volume_cm3": 2.34,
+   "size_mm": [
+    30.4,
+    30.3,
+    11.6
+   ]
+  }
+ ]
+}

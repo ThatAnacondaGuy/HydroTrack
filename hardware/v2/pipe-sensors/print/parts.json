@@ -1,0 +1,129 @@
+{
+ "units": "mm",
+ "parts": [
+  {
+   "id": "cover",
+   "file": "01_cover.stl",
+   "label": "Sensor cover (porcelain white), printed face down",
+   "color": "white",
+   "group": "cover",
+   "matrix": [
+    1.0,
+    -0.0,
+    -0.0,
+    0.0,
+    0.0,
+    -1.0,
+    -0.0,
+    0.0,
+    0.0,
+    -0.0,
+    -1.0,
+    0.0,
+    0.0,
+    -19.2,
+    64.9,
+    1.0
+   ],
+   "volume_cm3": 102.82,
+   "size_mm": [
+    202.4,
+    90.4,
+    64.3
+   ]
+  },
+  {
+   "id": "capL",
+   "file": "02_end_cap_left.stl",
+   "label": "Left end cap: gland + terminal shelf (graphite)",
+   "color": "graphite",
+   "group": "capL",
+   "matrix": [
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    -0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -107.2,
+    -19.2,
+    32.75,
+    1.0
+   ],
+   "volume_cm3": 35.24,
+   "size_mm": [
+    64.3,
+    90.4,
+    50.7
+   ]
+  },
+  {
+   "id": "capR",
+   "file": "03_end_cap_right.stl",
+   "label": "Right end cap (graphite)",
+   "color": "graphite",
+   "group": "capR",
+   "matrix": [
+    -0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    1.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    107.2,
+    -19.2,
+    32.75,
+    1.0
+   ],
+   "volume_cm3": 33.11,
+   "size_mm": [
+    64.3,
+    90.4,
+    22.0
+   ]
+  },
+  {
+   "id": "spacer",
+   "file": "04_probe_spacer.stl",
+   "label": "Probe spacer (sits in the CPVC end cap)",
+   "color": "white",
+   "group": "plumbing",
+   "matrix": [
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    1.0,
+    -0.0,
+    0.0,
+    67.95,
+    -48.5,
+    41.953785,
+    1.0
+   ],
+   "volume_cm3": 1.45,
+   "size_mm": [
+    17.6,
+    17.5,
+    7.0
+   ]
+  }
+ ]
+}
