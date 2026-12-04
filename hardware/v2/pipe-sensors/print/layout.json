@@ -1,0 +1,452 @@
+{
+ "product": "pipe",
+ "size": [
+  214.4,
+  90.4,
+  64.9
+ ],
+ "PZ": 42.0,
+ "chain": 197.2,
+ "explode": {
+  "cover": [
+   0,
+   0,
+   70
+  ],
+  "capL": [
+   -28,
+   0,
+   0
+  ],
+  "capR": [
+   28,
+   0,
+   0
+  ],
+  "plumbing": [
+   0,
+   0,
+   0
+  ],
+  "context": [
+   40,
+   0,
+   0
+  ]
+ },
+ "items": [
+  {
+   "id": "pipeIn",
+   "label": "\u00be\" CPVC pipe (from the tank)",
+   "kind": "xcyl",
+   "r": 11.1,
+   "x0": -360.0,
+   "x1": -80.8,
+   "y": 0,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "plumbing",
+   "through": true
+  },
+  {
+   "id": "pipeStub",
+   "label": "\u00be\" CPVC pipe stub",
+   "kind": "xcyl",
+   "r": 11.1,
+   "x0": 15.500000000000004,
+   "x1": 55.10000000000001,
+   "y": 0,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "plumbing"
+  },
+  {
+   "id": "pipeOut",
+   "label": "\u00be\" CPVC pipe (to the valve)",
+   "kind": "xcyl",
+   "r": 11.1,
+   "x0": 80.8,
+   "x1": 360.0,
+   "y": 0,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "plumbing",
+   "through": true
+  },
+  {
+   "id": "fta1",
+   "label": "CPVC \u00be\" \u00d7 \u00bd\" brass female adapter 1",
+   "kind": "xcyl",
+   "r": 13.5,
+   "x0": -98.6,
+   "x1": -66.6,
+   "y": 0,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "plumbing"
+  },
+  {
+   "id": "fta1Hex",
+   "label": "Brass hex of adapter 1",
+   "kind": "xhex",
+   "af": 31.0,
+   "x0": -66.6,
+   "x1": -52.599999999999994,
+   "y": 0,
+   "z": 42.0,
+   "color": "brass",
+   "group": "plumbing"
+  },
+  {
+   "id": "fta2",
+   "label": "CPVC \u00be\" \u00d7 \u00bd\" brass female adapter 2",
+   "kind": "xcyl",
+   "r": 13.5,
+   "x0": 1.3000000000000043,
+   "x1": 33.300000000000004,
+   "y": 0,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "plumbing"
+  },
+  {
+   "id": "fta2Hex",
+   "label": "Brass hex of adapter 2",
+   "kind": "xhex",
+   "af": 31.0,
+   "x0": -12.699999999999996,
+   "x1": 1.3000000000000043,
+   "y": 0,
+   "z": 42.0,
+   "color": "brass",
+   "group": "plumbing"
+  },
+  {
+   "id": "sensorTube",
+   "label": "YF-S201 flow sensor",
+   "kind": "xcyl",
+   "r": 12.5,
+   "x0": -63.599999999999994,
+   "x1": -1.6999999999999957,
+   "y": 0,
+   "z": 42.0,
+   "color": "sensor",
+   "group": "plumbing"
+  },
+  {
+   "id": "sensorDrum",
+   "label": "YF-S201 turbine drum",
+   "kind": "ycyl",
+   "r": 17.9,
+   "y0": -17.0,
+   "y1": 12.5,
+   "x": -32.64999999999999,
+   "z": 42.0,
+   "color": "sensor",
+   "group": "plumbing"
+  },
+  {
+   "id": "sensorCap",
+   "label": "YF-S201 hall-sensor cap (wires come out here)",
+   "kind": "ycyl",
+   "r": 11.0,
+   "y0": -21.9,
+   "y1": -17.0,
+   "x": -32.64999999999999,
+   "z": 42.0,
+   "color": "sensorCap",
+   "group": "plumbing"
+  },
+  {
+   "id": "tee",
+   "label": "\u00be\" CPVC tee",
+   "kind": "xcyl",
+   "r": 13.5,
+   "x0": 37.300000000000004,
+   "x1": 98.6,
+   "y": 0,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "plumbing"
+  },
+  {
+   "id": "teeBranch",
+   "label": "\u00be\" CPVC tee, branch pointing down",
+   "kind": "ycyl",
+   "r": 13.5,
+   "y0": -30.7,
+   "y1": 0.0,
+   "x": 67.95,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "plumbing"
+  },
+  {
+   "id": "branchCap",
+   "label": "\u00be\" CPVC end cap (probe cable sealed with epoxy putty)",
+   "kind": "ycup",
+   "r": 13.5,
+   "ri": 11.1,
+   "y0": -52.5,
+   "yw": -48.5,
+   "y1": -30.7,
+   "x": 67.95,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "plumbing"
+  },
+  {
+   "id": "branchStub",
+   "label": "\u00be\" CPVC stub inside the branch",
+   "kind": "ytube",
+   "r": 11.1,
+   "ri": 9.1,
+   "y0": -48.5,
+   "y1": -12.899999999999999,
+   "x": 67.95,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "plumbing"
+  },
+  {
+   "id": "probe",
+   "label": "DFRobot TDS probe (needles reach the flow)",
+   "kind": "ycyl",
+   "r": 6.0,
+   "y0": -41.5,
+   "y1": -1.5,
+   "x": 67.95,
+   "z": 42.0,
+   "color": "probe",
+   "group": "plumbing",
+   "inside": true
+  },
+  {
+   "id": "putty",
+   "label": "Epoxy putty seal (M-seal)",
+   "kind": "ycyl",
+   "r": 4.0,
+   "y0": -55.5,
+   "y1": -52.5,
+   "x": 67.95,
+   "z": 42.0,
+   "color": "putty",
+   "group": "plumbing"
+  },
+  {
+   "id": "ntc",
+   "label": "10K NTC thermistor, zip-tied to the brass with thermal paste",
+   "kind": "xcyl",
+   "r": 2.5,
+   "x0": -18.199999999999996,
+   "x1": 6.800000000000004,
+   "y": 18.0,
+   "z": 42.0,
+   "color": "steel",
+   "group": "plumbing"
+  },
+  {
+   "id": "term6",
+   "label": "6-way terminal block (same order as the hub)",
+   "kind": "box",
+   "x0": -90.0,
+   "x1": -59.5,
+   "y0": -57.0,
+   "y1": -46.0,
+   "z0": 47.0,
+   "z1": 55.0,
+   "color": "terminal",
+   "group": "capL"
+  },
+  {
+   "id": "gland",
+   "label": "PG7 gland: sensor cable to the hub",
+   "kind": "xcyl",
+   "r": 7.5,
+   "x0": -100.19999999999999,
+   "x1": -91.19999999999999,
+   "y": -42.0,
+   "z": 46.0,
+   "color": "gland",
+   "group": "capL"
+  },
+  {
+   "id": "glandNut",
+   "label": "Gland nut",
+   "kind": "xcyl",
+   "r": 9.5,
+   "x0": -112.19999999999999,
+   "x1": -107.19999999999999,
+   "y": -42.0,
+   "z": 46.0,
+   "color": "gland",
+   "group": "capL",
+   "hex": true
+  },
+  {
+   "id": "hubCable",
+   "label": "Sensor cable to the hub (6 cores)",
+   "kind": "wire",
+   "r": 3.0,
+   "color": "cable",
+   "group": "capL",
+   "pts": [
+    [
+     -112.19999999999999,
+     -42.0,
+     46.0
+    ],
+    [
+     -141.2,
+     -42.0,
+     46.0
+    ],
+    [
+     -171.2,
+     -72.0,
+     36.0
+    ],
+    [
+     -181.2,
+     -122.0,
+     32.0
+    ]
+   ]
+  },
+  {
+   "id": "wireFlow",
+   "label": "Flow sensor wires",
+   "kind": "wire",
+   "r": 1.2,
+   "color": "wireRed",
+   "group": "plumbing",
+   "pts": [
+    [
+     -32.64999999999999,
+     -21.9,
+     42.0
+    ],
+    [
+     -32.64999999999999,
+     -29.9,
+     48.0
+    ],
+    [
+     -52.64999999999999,
+     -38.0,
+     52.0
+    ],
+    [
+     -68.0,
+     -41.0,
+     51.0
+    ]
+   ]
+  },
+  {
+   "id": "wireTds",
+   "label": "TDS probe cable",
+   "kind": "wire",
+   "r": 1.6,
+   "color": "cable",
+   "group": "plumbing",
+   "pts": [
+    [
+     67.95,
+     -55.5,
+     42.0
+    ],
+    [
+     61.95,
+     -58.5,
+     48.0
+    ],
+    [
+     17.950000000000003,
+     -57.0,
+     50.0
+    ],
+    [
+     -40.0,
+     -57.0,
+     52.0
+    ],
+    [
+     -64.0,
+     -43.0,
+     52.0
+    ]
+   ]
+  },
+  {
+   "id": "wireNtc",
+   "label": "Thermistor wires",
+   "kind": "wire",
+   "r": 0.9,
+   "color": "wireBlue",
+   "group": "plumbing",
+   "pts": [
+    [
+     -18.199999999999996,
+     18.0,
+     42.0
+    ],
+    [
+     -23.699999999999996,
+     16.0,
+     60.0
+    ],
+    [
+     -35.699999999999996,
+     -20.0,
+     61.0
+    ],
+    [
+     -72.0,
+     -39.0,
+     53.0
+    ]
+   ]
+  },
+  {
+   "id": "valveBody",
+   "label": "Motorised ball valve \u00be\" (CR05, 12 V), for context",
+   "kind": "xcyl",
+   "r": 17.0,
+   "x0": 137.2,
+   "x1": 199.2,
+   "y": 0,
+   "z": 42.0,
+   "color": "brass",
+   "group": "context"
+  },
+  {
+   "id": "valveAct",
+   "label": "Valve actuator, for context",
+   "kind": "box",
+   "x0": 131.7,
+   "x1": 204.7,
+   "y0": 17.0,
+   "y1": 86.0,
+   "z0": 11.0,
+   "z1": 73.0,
+   "color": "actuator",
+   "group": "context"
+  },
+  {
+   "id": "union",
+   "label": "CPVC union, for context",
+   "kind": "xcyl",
+   "r": 16.0,
+   "x0": 115.19999999999999,
+   "x1": 129.2,
+   "y": 0,
+   "z": 42.0,
+   "color": "cpvc",
+   "group": "context"
+  }
+ ],
+ "printed_cm3": 172.6,
+ "fit_problems": [],
+ "slide_overlap": 0.0
+}

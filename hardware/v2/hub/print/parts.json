@@ -1,0 +1,129 @@
+{
+ "units": "mm",
+ "parts": [
+  {
+   "id": "base",
+   "file": "01_base.stl",
+   "label": "Base plate + connector chin (graphite)",
+   "color": "graphite",
+   "group": "base",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -3.0,
+    1.0
+   ],
+   "volume_cm3": 51.71,
+   "size_mm": [
+    118.4,
+    119.2,
+    39.0
+   ]
+  },
+  {
+   "id": "cover",
+   "file": "02_cover.stl",
+   "label": "Cover (porcelain white), printed face down",
+   "color": "white",
+   "group": "cover",
+   "matrix": [
+    1.0,
+    -0.0,
+    -0.0,
+    0.0,
+    0.0,
+    -1.0,
+    -0.0,
+    0.0,
+    0.0,
+    -0.0,
+    -1.0,
+    0.0,
+    0.0,
+    -0.0,
+    39.0,
+    1.0
+   ],
+   "volume_cm3": 69.55,
+   "size_mm": [
+    120.0,
+    120.0,
+    39.0
+   ]
+  },
+  {
+   "id": "halo",
+   "file": "03_halo_ring.stl",
+   "label": "Halo ring (natural PETG, 100% infill)",
+   "color": "halo",
+   "group": "halo",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    34.4,
+    1.0
+   ],
+   "volume_cm3": 3.23,
+   "size_mm": [
+    38.0,
+    38.0,
+    4.3
+   ]
+  },
+  {
+   "id": "button",
+   "file": "04_button_cap.stl",
+   "label": "Button cap",
+   "color": "white",
+   "group": "button",
+   "matrix": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    35.2,
+    1.0
+   ],
+   "volume_cm3": 1.14,
+   "size_mm": [
+    20.6,
+    20.6,
+    4.2
+   ]
+  }
+ ]
+}

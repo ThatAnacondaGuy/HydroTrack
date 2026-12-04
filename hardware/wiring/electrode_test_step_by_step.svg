@@ -1,0 +1,320 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2010" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="2010" fill="#fff"/>
+<text x="40" y="50" font-size="32" fill="#0E3561" font-weight="700" text-anchor="start">Test T1 · Electrode wake-up: build it in 5 steps</text>
+<text x="40" y="84" font-size="18" fill="#44505c" font-weight="400" text-anchor="start">It adds to your bench rig. Nothing already on the breadboard moves. New parts: 2 screws, a piece of pipe, 1 resistor (100k), 4 wires.</text>
+<rect x="40" y="110" width="745" height="600" rx="16" fill="#fbfcfe" stroke="#d5dce3"/>
+<text x="64" y="150" font-size="24" fill="#0E3561" font-weight="700" text-anchor="start">STEP 1 · Make the electrode tube (no electronics)</text>
+<rect x="130" y="230" width="73.6" height="264.5" rx="6.8999999999999995" fill="#e9eef3" stroke="#8796a5" stroke-width="2"/>
+<rect x="141.5" y="230" width="50.599999999999994" height="264.5" fill="#ffffff" stroke="#c3cdd7" stroke-width="1.5"/>
+<rect x="171.4" y="307.05" width="32.2" height="6.8999999999999995" fill="#9aa5b1"/>
+<rect x="203.6" y="300.15" width="11.5" height="20.7" rx="2.3" fill="#6c7a89"/>
+<rect x="171.4" y="366.85" width="32.2" height="6.8999999999999995" fill="#9aa5b1"/>
+<rect x="203.6" y="359.95" width="11.5" height="20.7" rx="2.3" fill="#6c7a89"/>
+<line x1="102" y1="310.5" x2="102" y2="370.3" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="94" y1="310.5" x2="110" y2="310.5" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="94" y1="370.3" x2="110" y2="370.3" stroke="#c0392b" stroke-width="2.5"/>
+<text x="90" y="336.4" font-size="18" fill="#c0392b" font-weight="700" text-anchor="end">13 mm</text>
+<text x="90" y="356.4" font-size="13" fill="#c0392b" font-weight="400" text-anchor="end">centre to</text>
+<text x="90" y="371.4" font-size="13" fill="#c0392b" font-weight="400" text-anchor="end">centre</text>
+<line x1="102" y1="370.3" x2="102" y2="494.5" stroke="#2a7f62" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="94" y1="494.5" x2="110" y2="494.5" stroke="#2a7f62" stroke-width="2.5"/>
+<text x="90" y="438.4" font-size="18" fill="#2a7f62" font-weight="700" text-anchor="end">15 mm+</text>
+<text x="229.1" y="317.5" font-size="19" fill="#222" font-weight="700" text-anchor="start">screw A (top)</text>
+<text x="229.1" y="377.3" font-size="19" fill="#222" font-weight="700" text-anchor="start">screw B (bottom)</text>
+<text x="166.8" y="216" font-size="16" fill="#1A68C4" font-weight="700" text-anchor="middle">water goes in here ↓</text>
+<ellipse cx="166.8" cy="512.5" rx="5" ry="7" fill="#6fb3e8"/>
+<ellipse cx="160.8" cy="534.5" rx="5" ry="7" fill="#6fb3e8"/>
+<ellipse cx="171.8" cy="552.5" rx="5" ry="7" fill="#6fb3e8"/>
+<text x="420" y="202" font-size="20" fill="#0E3561" font-weight="700" text-anchor="start">You need</text>
+<text x="420" y="232" font-size="17" fill="#222" font-weight="400" text-anchor="start">• 8 cm of ½-inch PVC or CPVC pipe</text>
+<text x="420" y="258" font-size="17" fill="#222" font-weight="400" text-anchor="start">   (any plastic tube 12–20 mm wide)</text>
+<text x="420" y="284" font-size="17" fill="#222" font-weight="400" text-anchor="start">• 2 stainless-steel M3 screws, 10–12 mm long</text>
+<text x="420" y="310" font-size="17" fill="#222" font-weight="400" text-anchor="start">• 2 crocodile-clip leads with a pin</text>
+<text x="420" y="336" font-size="17" fill="#222" font-weight="400" text-anchor="start">   on one end ("crocodile to male jumper")</text>
+<text x="420" y="388" font-size="20" fill="#0E3561" font-weight="700" text-anchor="start">Do</text>
+<text x="420" y="418" font-size="17" fill="#222" font-weight="400" text-anchor="start">1. Mark 2 dots on one side, one above the</text>
+<text x="420" y="444" font-size="17" fill="#222" font-weight="400" text-anchor="start">    other, 13 mm apart. Keep the lower dot</text>
+<text x="420" y="470" font-size="17" fill="#222" font-weight="400" text-anchor="start">    15 mm or more above the bottom end.</text>
+<text x="420" y="496" font-size="17" fill="#222" font-weight="400" text-anchor="start">2. Drill a 2.5 mm hole at each dot.</text>
+<text x="420" y="522" font-size="17" fill="#222" font-weight="400" text-anchor="start">3. Screw the screws in from outside until</text>
+<text x="420" y="548" font-size="17" fill="#222" font-weight="400" text-anchor="start">    the tips poke 4–5 mm inside the pipe.</text>
+<text x="420" y="574" font-size="17" fill="#222" font-weight="400" text-anchor="start">    The heads stay outside and dry.</text>
+<text x="420" y="620" font-size="16"><tspan fill="#c0392b" font-weight="700">Why 13 mm: </tspan><tspan fill="#222" font-weight="400">it leaves a 10 mm gap between</tspan></text>
+<text x="420" y="642" font-size="16" fill="#222" font-weight="400" text-anchor="start">the screws, wider than a water drop (4–5 mm).</text>
+<text x="420" y="668" font-size="16"><tspan fill="#2a7f62" font-weight="700">Why 15 mm below: </tspan><tspan fill="#222" font-weight="400">the last drops then hang</tspan></text>
+<text x="420" y="690" font-size="16" fill="#222" font-weight="400" text-anchor="start">from the pipe end, not from screw B.</text>
+<rect x="815" y="110" width="745" height="600" rx="16" fill="#fbfcfe" stroke="#d5dce3"/>
+<text x="839" y="150" font-size="24" fill="#0E3561" font-weight="700" text-anchor="start">STEP 2 · New GND column and the 100k resistor</text>
+<text x="845" y="203" font-size="15" fill="#6b6355" font-weight="400" text-anchor="start">Holes a–e in one column are joined inside the board.  Grey holes = your bench rig: leave them.</text>
+<rect x="845" y="215" width="450" height="270" rx="12" fill="#f4efe6" stroke="#c8bfae" stroke-width="2"/>
+<text x="905" y="247" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">10</text>
+<text x="970" y="247" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">14</text>
+<text x="1035" y="247" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">18</text>
+<text x="1165" y="247" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">30</text>
+<text x="1235" y="247" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">34</text>
+<text x="863" y="281" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">a</text>
+<text x="863" y="321" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">b</text>
+<text x="863" y="361" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">c</text>
+<text x="863" y="401" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">d</text>
+<text x="863" y="441" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">e</text>
+<text x="1100" y="360" font-size="22" fill="#b3a991" font-weight="700" text-anchor="middle">· · ·</text>
+<circle cx="905" cy="275" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="905" cy="315" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="905" cy="355" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="905" cy="395" r="6" fill="#5b5346"/>
+<circle cx="905" cy="435" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="970" cy="275" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="970" cy="315" r="6" fill="#5b5346"/>
+<circle cx="970" cy="355" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="970" cy="395" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="970" cy="435" r="6" fill="#5b5346"/>
+<circle cx="1035" cy="275" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="1035" cy="315" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="1035" cy="355" r="6" fill="#5b5346"/>
+<circle cx="1035" cy="395" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="1035" cy="435" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="1165" cy="275" r="6" fill="#5b5346"/>
+<circle cx="1165" cy="315" r="6" fill="#5b5346"/>
+<circle cx="1165" cy="355" r="6" fill="#5b5346"/>
+<circle cx="1165" cy="395" r="6" fill="#5b5346"/>
+<circle cx="1165" cy="435" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="275" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="315" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="355" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="395" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="435" r="6" fill="#5b5346"/>
+<circle cx="1165" cy="355" r="10" fill="#8a6d3b" stroke="#fff" stroke-width="2"/>
+<circle cx="1235" cy="355" r="10" fill="#8a6d3b" stroke="#fff" stroke-width="2"/>
+<circle cx="1235" cy="435" r="10" fill="#333" stroke="#fff" stroke-width="2"/>
+<line x1="1165" y1="355" x2="1235" y2="355" stroke="#8a8a8a" stroke-width="3"/>
+<rect x="1174.0" y="344" width="52" height="22" rx="10" fill="#e3c99b" stroke="#a88b5c" stroke-width="1.5"/>
+<rect x="1182.0" y="344" width="5" height="22" fill="#7b4a1e"/>
+<rect x="1192.0" y="344" width="5" height="22" fill="#111"/>
+<rect x="1202.0" y="344" width="5" height="22" fill="#f1c40f"/>
+<rect x="1218.0" y="344" width="5" height="22" fill="#c9a227"/>
+<path d="M1235 435 C 1235 555, 1245 565, 1355 505" fill="none" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+<circle cx="1235" cy="435" r="9" fill="#333"/>
+<rect x="1335" y="215" width="200" height="330" rx="12" fill="#1f2a36"/>
+<text x="1435.0" y="247" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">ESP32-S3</text>
+<circle cx="1355" cy="277" r="7" fill="#e04848"/>
+<text x="1371" y="283" font-size="17" fill="#fff" font-weight="700" text-anchor="start">3V3</text>
+<circle cx="1355" cy="315" r="7" fill="#888"/>
+<text x="1371" y="321" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GND</text>
+<circle cx="1355" cy="353" r="7" fill="#2a9d55"/>
+<text x="1371" y="359" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GPIO 1</text>
+<circle cx="1355" cy="391" r="7" fill="#1A68C4"/>
+<text x="1371" y="397" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GPIO 2</text>
+<circle cx="1355" cy="429" r="7" fill="#f0b400"/>
+<text x="1371" y="435" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GPIO 4</text>
+<circle cx="1355" cy="467" r="7" fill="#8e44ad"/>
+<text x="1371" y="473" font-size="17" fill="#9fb0c2" font-weight="700" text-anchor="start">GPIO 8</text>
+<text x="1525" y="473" font-size="11" fill="#ffd166" font-weight="700" text-anchor="end">NEW</text>
+<circle cx="1355" cy="505" r="9" fill="#888" stroke="#fff" stroke-width="2"/>
+<text x="1371" y="511" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GND (2nd pin)</text>
+<text x="1525" y="511" font-size="11" fill="#ffd166" font-weight="700" text-anchor="end">NEW</text>
+<text x="845" y="588" font-size="19"><tspan fill="#8a6d3b" font-weight="700">100k resistor </tspan><tspan fill="#222" font-weight="400">(brown-black-yellow-gold): holes </tspan><tspan fill="#8a6d3b" font-weight="700">c30</tspan><tspan fill="#222" font-weight="400"> and </tspan><tspan fill="#8a6d3b" font-weight="700">c34</tspan></text>
+<text x="845" y="620" font-size="19"><tspan fill="#333" font-weight="700">Black jumper: hole </tspan><tspan fill="#333" font-weight="700">e34</tspan><tspan fill="#222" font-weight="400"> → a second </tspan><tspan fill="#333" font-weight="700">GND</tspan><tspan fill="#222" font-weight="400"> pin on the ESP32</tspan></text>
+<text x="845" y="646" font-size="16" fill="#555" font-weight="400" text-anchor="start">(any pin marked GND or G: they are all the same)</text>
+<text x="845" y="682" font-size="18" fill="#0E3561" font-weight="700" text-anchor="start">Now column 34 is GND, and column 30 is the test point.</text>
+<rect x="40" y="740" width="745" height="600" rx="16" fill="#fbfcfe" stroke="#d5dce3"/>
+<text x="64" y="780" font-size="24" fill="#0E3561" font-weight="700" text-anchor="start">STEP 3 · Test point to GPIO 8</text>
+<text x="70" y="833" font-size="15" fill="#6b6355" font-weight="400" text-anchor="start">Holes a–e in one column are joined inside the board.  Grey holes = your bench rig: leave them.</text>
+<rect x="70" y="845" width="450" height="270" rx="12" fill="#f4efe6" stroke="#c8bfae" stroke-width="2"/>
+<text x="130" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">10</text>
+<text x="195" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">14</text>
+<text x="260" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">18</text>
+<text x="390" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">30</text>
+<text x="460" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">34</text>
+<text x="88" y="911" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">a</text>
+<text x="88" y="951" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">b</text>
+<text x="88" y="991" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">c</text>
+<text x="88" y="1031" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">d</text>
+<text x="88" y="1071" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">e</text>
+<text x="325" y="990" font-size="22" fill="#b3a991" font-weight="700" text-anchor="middle">· · ·</text>
+<circle cx="130" cy="905" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="130" cy="945" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="130" cy="985" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="130" cy="1025" r="6" fill="#5b5346"/>
+<circle cx="130" cy="1065" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="195" cy="905" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="195" cy="945" r="6" fill="#5b5346"/>
+<circle cx="195" cy="985" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="195" cy="1025" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="195" cy="1065" r="6" fill="#5b5346"/>
+<circle cx="260" cy="905" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="260" cy="945" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="260" cy="985" r="6" fill="#5b5346"/>
+<circle cx="260" cy="1025" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="260" cy="1065" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="390" cy="905" r="6" fill="#5b5346"/>
+<circle cx="390" cy="945" r="6" fill="#5b5346"/>
+<circle cx="390" cy="985" r="6" fill="#5b5346"/>
+<circle cx="390" cy="1025" r="6" fill="#5b5346"/>
+<circle cx="390" cy="1065" r="6" fill="#5b5346"/>
+<circle cx="460" cy="905" r="6" fill="#5b5346"/>
+<circle cx="460" cy="945" r="6" fill="#5b5346"/>
+<circle cx="460" cy="985" r="6" fill="#5b5346"/>
+<circle cx="460" cy="1025" r="6" fill="#5b5346"/>
+<circle cx="460" cy="1065" r="6" fill="#5b5346"/>
+<circle cx="390" cy="905" r="10" fill="#8e44ad" stroke="#fff" stroke-width="2"/>
+<circle cx="390" cy="985" r="10" fill="#8a6d3b" stroke="#fff" stroke-width="2"/>
+<circle cx="460" cy="985" r="10" fill="#8a6d3b" stroke="#fff" stroke-width="2"/>
+<circle cx="460" cy="1065" r="10" fill="#333" stroke="#fff" stroke-width="2"/>
+<line x1="390" y1="985" x2="460" y2="985" stroke="#8a8a8a" stroke-width="3"/>
+<rect x="399.0" y="974" width="52" height="22" rx="10" fill="#e3c99b" stroke="#a88b5c" stroke-width="1.5"/>
+<rect x="407.0" y="974" width="5" height="22" fill="#7b4a1e"/>
+<rect x="417.0" y="974" width="5" height="22" fill="#111"/>
+<rect x="427.0" y="974" width="5" height="22" fill="#f1c40f"/>
+<rect x="443.0" y="974" width="5" height="22" fill="#c9a227"/>
+<path d="M460 1065 C 460 1185, 470 1195, 580 1135" fill="none" stroke="#9a9a9a" stroke-width="5" stroke-linecap="round"/>
+<path d="M390 905 C 420 927, 490 925, 540 945 C 550 950, 540 1047, 580 1097" fill="none" stroke="#8e44ad" stroke-width="6" stroke-linecap="round"/>
+<circle cx="390" cy="905" r="9" fill="#8e44ad"/>
+<rect x="560" y="845" width="200" height="330" rx="12" fill="#1f2a36"/>
+<text x="660.0" y="877" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">ESP32-S3</text>
+<circle cx="580" cy="907" r="7" fill="#e04848"/>
+<text x="596" y="913" font-size="17" fill="#fff" font-weight="700" text-anchor="start">3V3</text>
+<circle cx="580" cy="945" r="7" fill="#888"/>
+<text x="596" y="951" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GND</text>
+<circle cx="580" cy="983" r="7" fill="#2a9d55"/>
+<text x="596" y="989" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GPIO 1</text>
+<circle cx="580" cy="1021" r="7" fill="#1A68C4"/>
+<text x="596" y="1027" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GPIO 2</text>
+<circle cx="580" cy="1059" r="7" fill="#f0b400"/>
+<text x="596" y="1065" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GPIO 4</text>
+<circle cx="580" cy="1097" r="9" fill="#8e44ad" stroke="#fff" stroke-width="2"/>
+<text x="596" y="1103" font-size="17" fill="#fff" font-weight="700" text-anchor="start">GPIO 8</text>
+<text x="750" y="1103" font-size="11" fill="#ffd166" font-weight="700" text-anchor="end">NEW</text>
+<circle cx="580" cy="1135" r="7" fill="#888"/>
+<text x="596" y="1141" font-size="17" fill="#9fb0c2" font-weight="700" text-anchor="start">GND (2nd pin)</text>
+<text x="750" y="1141" font-size="11" fill="#ffd166" font-weight="700" text-anchor="end">NEW</text>
+<text x="70" y="1218" font-size="19"><tspan fill="#8e44ad" font-weight="700">Purple jumper: hole </tspan><tspan fill="#8e44ad" font-weight="700">a30</tspan><tspan fill="#222" font-weight="400"> → ESP32 </tspan><tspan fill="#8e44ad" font-weight="700">GPIO 8</tspan></text>
+<text x="70" y="1246" font-size="16" fill="#555" font-weight="400" text-anchor="start">(the pin labelled 8 or GPIO8)</text>
+<text x="70" y="1280" font-size="16" fill="#555" font-weight="400" text-anchor="start">The grey wire is the one from step 2.</text>
+<text x="70" y="1312" font-size="18" fill="#0E3561" font-weight="700" text-anchor="start">GPIO 8 now reads the test point.</text>
+<rect x="815" y="740" width="745" height="600" rx="16" fill="#fbfcfe" stroke="#d5dce3"/>
+<text x="839" y="780" font-size="24" fill="#0E3561" font-weight="700" text-anchor="start">STEP 4 · Clip the leads on the screws</text>
+<text x="845" y="833" font-size="15" fill="#6b6355" font-weight="400" text-anchor="start">Holes a–e in one column are joined inside the board.  Grey holes = your bench rig: leave them.</text>
+<rect x="845" y="845" width="450" height="270" rx="12" fill="#f4efe6" stroke="#c8bfae" stroke-width="2"/>
+<text x="905" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">10</text>
+<text x="970" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">14</text>
+<text x="1035" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">18</text>
+<text x="1165" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">30</text>
+<text x="1235" y="877" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="middle">34</text>
+<text x="863" y="911" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">a</text>
+<text x="863" y="951" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">b</text>
+<text x="863" y="991" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">c</text>
+<text x="863" y="1031" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">d</text>
+<text x="863" y="1071" font-size="16" fill="#7a6f5d" font-weight="700" text-anchor="start">e</text>
+<text x="1100" y="990" font-size="22" fill="#b3a991" font-weight="700" text-anchor="middle">· · ·</text>
+<circle cx="905" cy="905" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="905" cy="945" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="905" cy="985" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="905" cy="1025" r="6" fill="#5b5346"/>
+<circle cx="905" cy="1065" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="970" cy="905" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="970" cy="945" r="6" fill="#5b5346"/>
+<circle cx="970" cy="985" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="970" cy="1025" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="970" cy="1065" r="6" fill="#5b5346"/>
+<circle cx="1035" cy="905" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="1035" cy="945" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="1035" cy="985" r="6" fill="#5b5346"/>
+<circle cx="1035" cy="1025" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="1035" cy="1065" r="8" fill="#cfc8bb" stroke="#9e9686" stroke-width="2"/>
+<circle cx="1165" cy="905" r="6" fill="#5b5346"/>
+<circle cx="1165" cy="945" r="6" fill="#5b5346"/>
+<circle cx="1165" cy="985" r="6" fill="#5b5346"/>
+<circle cx="1165" cy="1025" r="6" fill="#5b5346"/>
+<circle cx="1165" cy="1065" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="905" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="945" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="985" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="1025" r="6" fill="#5b5346"/>
+<circle cx="1235" cy="1065" r="6" fill="#5b5346"/>
+<circle cx="905" cy="1025" r="10" fill="#e67e22" stroke="#fff" stroke-width="2"/>
+<circle cx="1165" cy="1065" r="10" fill="#0f9d8a" stroke="#fff" stroke-width="2"/>
+<circle cx="1165" cy="905" r="10" fill="#8e44ad" stroke="#fff" stroke-width="2"/>
+<circle cx="1165" cy="985" r="10" fill="#8a6d3b" stroke="#fff" stroke-width="2"/>
+<circle cx="1235" cy="985" r="10" fill="#8a6d3b" stroke="#fff" stroke-width="2"/>
+<circle cx="1235" cy="1065" r="10" fill="#333" stroke="#fff" stroke-width="2"/>
+<line x1="1165" y1="985" x2="1235" y2="985" stroke="#8a8a8a" stroke-width="3"/>
+<rect x="1174.0" y="974" width="52" height="22" rx="10" fill="#e3c99b" stroke="#a88b5c" stroke-width="1.5"/>
+<rect x="1182.0" y="974" width="5" height="22" fill="#7b4a1e"/>
+<rect x="1192.0" y="974" width="5" height="22" fill="#111"/>
+<rect x="1202.0" y="974" width="5" height="22" fill="#f1c40f"/>
+<rect x="1218.0" y="974" width="5" height="22" fill="#c9a227"/>
+<rect x="1375" y="890" width="60.8" height="218.5" rx="5.699999999999999" fill="#e9eef3" stroke="#8796a5" stroke-width="2"/>
+<rect x="1384.5" y="890" width="41.8" height="218.5" fill="#ffffff" stroke="#c3cdd7" stroke-width="1.5"/>
+<rect x="1409.2" y="953.65" width="26.599999999999998" height="5.699999999999999" fill="#9aa5b1"/>
+<rect x="1435.8" y="947.95" width="9.5" height="17.099999999999998" rx="1.9" fill="#6c7a89"/>
+<rect x="1409.2" y="1003.05" width="26.599999999999998" height="5.699999999999999" fill="#9aa5b1"/>
+<rect x="1435.8" y="997.35" width="9.5" height="17.099999999999998" rx="1.9" fill="#6c7a89"/>
+<path d="M905 1025 C 879 1039, 879 1109, 915 1155 C 1105 1195, 1535.3 1175, 1537.3 1016.5 C 1539.3 976.5, 1495.3 956.5, 1471.3 956.5" fill="none" stroke="#e67e22" stroke-width="6" stroke-linecap="round"/>
+<path d="M1445.3 946.5 l26 4 l0 12 l-26 4 z" fill="#e67e22" stroke="#333" stroke-width="1.5"/>
+<line x1="1449.3" y1="953.5" x2="1465.3" y2="955.5" stroke="#333" stroke-width="1.5"/>
+<path d="M1165 1065 C 1165 1155, 1465.3 1165, 1501.3 1055.9 C 1505.3 1025.9, 1485.3 1005.9, 1471.3 1005.9" fill="none" stroke="#0f9d8a" stroke-width="6" stroke-linecap="round"/>
+<path d="M1445.3 995.9 l26 4 l0 12 l-26 4 z" fill="#0f9d8a" stroke="#333" stroke-width="1.5"/>
+<line x1="1449.3" y1="1002.9" x2="1465.3" y2="1004.9" stroke="#333" stroke-width="1.5"/>
+<circle cx="905" cy="1025" r="9" fill="#e67e22"/>
+<circle cx="1165" cy="1065" r="9" fill="#0f9d8a"/>
+<text x="1479.3" y="942.5" font-size="18" fill="#e67e22" font-weight="700" text-anchor="start">A</text>
+<text x="1479.3" y="991.9" font-size="18" fill="#0f9d8a" font-weight="700" text-anchor="start">B</text>
+<text x="845" y="1218" font-size="18"><tspan fill="#e67e22" font-weight="700">Lead 1: </tspan><tspan fill="#222" font-weight="400">pin into hole </tspan><tspan fill="#e67e22" font-weight="700">d10</tspan><tspan fill="#222" font-weight="400"> (the 3V3 column) → clip on </tspan><tspan fill="#e67e22" font-weight="700">screw A</tspan></text>
+<text x="845" y="1248" font-size="18"><tspan fill="#0f9d8a" font-weight="700">Lead 2: </tspan><tspan fill="#222" font-weight="400">pin into hole </tspan><tspan fill="#0f9d8a" font-weight="700">e30</tspan><tspan fill="#222" font-weight="400"> (the test point) → clip on </tspan><tspan fill="#0f9d8a" font-weight="700">screw B</tspan></text>
+<text x="845" y="1274" font-size="15" fill="#555" font-weight="400" text-anchor="start">(a30 and e34 keep their wires from steps 2 and 3)</text>
+<text x="845" y="1300" font-size="17" fill="#0E3561" font-weight="700" text-anchor="start">Keep the breadboard and the laptop on a dry table.</text>
+<text x="845" y="1323" font-size="17" fill="#0E3561" font-weight="700" text-anchor="start">Only the tube and the clips go near the water.</text>
+<rect x="40" y="1370" width="1520" height="600" rx="16" fill="#fbfcfe" stroke="#d5dce3"/>
+<text x="64" y="1410" font-size="24" fill="#0E3561" font-weight="700" text-anchor="start">STEP 5 · Run the test (20 pours)</text>
+<path d="M110 1480 l90 -10 l10 70 l-80 18 z" fill="#d6eaf8" stroke="#5d8aa8" stroke-width="2"/>
+<text x="150" y="1580" font-size="15" fill="#333" font-weight="700" text-anchor="middle">jug of tap water</text>
+<path d="M206 1474 C 250 1480, 275 1520, 278 1580" fill="none" stroke="#6fb3e8" stroke-width="7"/>
+<rect x="246" y="1580" width="51.2" height="184.0" rx="4.800000000000001" fill="#e9eef3" stroke="#8796a5" stroke-width="2"/>
+<rect x="254.0" y="1580" width="35.2" height="184.0" fill="#ffffff" stroke="#c3cdd7" stroke-width="1.5"/>
+<rect x="274.8" y="1633.6" width="22.4" height="4.800000000000001" fill="#9aa5b1"/>
+<rect x="297.2" y="1628.8" width="8.0" height="14.4" rx="1.6" fill="#6c7a89"/>
+<rect x="274.8" y="1675.1999999999998" width="22.4" height="4.800000000000001" fill="#9aa5b1"/>
+<rect x="297.2" y="1670.3999999999999" width="8.0" height="14.4" rx="1.6" fill="#6c7a89"/>
+<path d="M305.2 1626.0 l26 4 l0 12 l-26 4 z" fill="#e67e22" stroke="#333" stroke-width="1.5"/>
+<line x1="309.2" y1="1633.0" x2="325.2" y2="1635.0" stroke="#333" stroke-width="1.5"/>
+<path d="M305.2 1667.6 l26 4 l0 12 l-26 4 z" fill="#0f9d8a" stroke="#333" stroke-width="1.5"/>
+<line x1="309.2" y1="1674.6" x2="325.2" y2="1676.6" stroke="#333" stroke-width="1.5"/>
+<path d="M331.2 1636.0 C 365.2 1636.0, 385.2 1606.0, 415.2 1596.0" fill="none" stroke="#e67e22" stroke-width="5" stroke-linecap="round"/>
+<path d="M331.2 1677.6 C 365.2 1677.6, 385.2 1657.6, 415.2 1653.6" fill="none" stroke="#0f9d8a" stroke-width="5" stroke-linecap="round"/>
+<text x="423.2" y="1600.0" font-size="14" fill="#e67e22" font-weight="700" text-anchor="start">to d10</text>
+<text x="423.2" y="1657.6" font-size="14" fill="#0f9d8a" font-weight="700" text-anchor="start">to e30</text>
+<path d="M220 1794.0 l130 0 l-14 120 l-102 0 z" fill="#eef2f5" stroke="#7f8c8d" stroke-width="2"/>
+<text x="285" y="1944.0" font-size="15" fill="#333" font-weight="700" text-anchor="middle">bucket</text>
+<path d="M490 1760 l70 0 l-8 110 l-54 0 z" fill="#d6eaf8" stroke="#5d8aa8" stroke-width="2"/>
+<rect x="518" y="1690" width="12" height="150" rx="5" fill="#2c3e50"/>
+<text x="525" y="1900" font-size="15" fill="#333" font-weight="700" text-anchor="middle">glass of the same</text>
+<text x="525" y="1920" font-size="15" fill="#333" font-weight="700" text-anchor="middle">water + TDS probe</text>
+<text x="525" y="1676" font-size="14" fill="#c0392b" font-weight="700" text-anchor="middle">keep it apart</text>
+<text x="640" y="1462" font-size="18" fill="#0E3561" font-weight="700" text-anchor="start">1.</text>
+<text x="670" y="1462" font-size="18" fill="#222" font-weight="400" text-anchor="start">Upload firmware/electrode_test (board: ESP32S3 Dev Module, same settings as before).</text>
+<text x="640" y="1494" font-size="18" fill="#0E3561" font-weight="700" text-anchor="start"></text>
+<text x="670" y="1494" font-size="18" fill="#222" font-weight="400" text-anchor="start">Open the Serial Monitor at 115200 with "New Line".</text>
+<text x="640" y="1526" font-size="18" fill="#0E3561" font-weight="700" text-anchor="start">2.</text>
+<text x="670" y="1526" font-size="18" fill="#222" font-weight="400" text-anchor="start">Fill a jug and a glass from the same tap. Stand the TDS probe in the glass, not in the jug.</text>
+<text x="640" y="1558" font-size="18" fill="#0E3561" font-weight="700" text-anchor="start">3.</text>
+<text x="670" y="1558" font-size="18" fill="#222" font-weight="400" text-anchor="start">Hold the tube over the bucket. Pour through it for 4–6 s, then stop.</text>
+<text x="640" y="1590" font-size="18" fill="#0E3561" font-weight="700" text-anchor="start">4.</text>
+<text x="670" y="1590" font-size="18" fill="#222" font-weight="400" text-anchor="start">Wait for the line "pour 1 done" (about 15 s). Then pour again.</text>
+<text x="640" y="1622" font-size="18" fill="#0E3561" font-weight="700" text-anchor="start">5.</text>
+<text x="670" y="1622" font-size="18" fill="#222" font-weight="400" text-anchor="start">After 20 pours the summary prints by itself (type s to see it sooner).</text>
+<text x="640" y="1662" font-size="19" fill="#0E3561" font-weight="700" text-anchor="start">The LED on the ESP32</text>
+<circle cx="650" cy="1686" r="9" fill="#3b5bdb"/>
+<text x="670" y="1692" font-size="17" fill="#222" font-weight="400" text-anchor="start">dim blue: waiting</text>
+<circle cx="650" cy="1714" r="9" fill="#2f9e44"/>
+<text x="670" y="1720" font-size="17" fill="#222" font-weight="400" text-anchor="start">green: water touches both screws</text>
+<circle cx="650" cy="1742" r="9" fill="#111"/>
+<text x="670" y="1748" font-size="17" fill="#222" font-weight="400" text-anchor="start">off: switched off after you stopped</text>
+<circle cx="650" cy="1770" r="9" fill="#f08c00"/>
+<text x="670" y="1776" font-size="17" fill="#222" font-weight="400" text-anchor="start">amber: drops would still keep a tap awake</text>
+<rect x="630" y="1790" width="890" height="150" rx="12" fill="#eef8f1" stroke="#9fd3b1"/>
+<text x="646" y="1818" font-size="18"><tspan fill="#2f9e44" font-weight="700">PASS</tspan><tspan fill="#222" font-weight="400"> → it prints the resistor to fit later, e.g. </tspan><tspan fill="#0E3561" font-weight="700">"fit 150 kΩ (brown-green-yellow)"</tspan></text>
+<text x="646" y="1852" font-size="18"><tspan fill="#c0392b" font-weight="700">NOT YET</tspan><tspan fill="#222" font-weight="400"> → it says why:</tspan></text>
+<text x="666" y="1880" font-size="17" fill="#222" font-weight="400" text-anchor="start">• drops join the screws: move them further apart, or print a small ridge between them</text>
+<text x="666" y="1906" font-size="17" fill="#222" font-weight="400" text-anchor="start">• slow to switch off: leave more pipe below screw B so it drains</text>
+<text x="640" y="1966" font-size="17" fill="#555" font-weight="400" text-anchor="start" font-style="italic">Later, repeat it under the real tap (test T2) with the Mac on battery: charger unplugged.</text>
+</svg>
