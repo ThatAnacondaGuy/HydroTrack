@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up: your home · HydroTrack app design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+.ht-field:focus-within{border-color:#0284C7!important;box-shadow:0 0 0 3px rgba(2,132,199,.2)}
+.ht-field input:focus-visible{outline:none}
+</style>
+<style>@media (min-width: 430px){body{background:#E2E8F0;padding:24px 0;display:flex;justify-content:center}}</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F5F9FC; color: #0F172A; font-family: &#x27;Radio Canada Big&#x27;, system-ui, sans-serif">
+<div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<span style="height: 4px; border-radius: 2px; background: #075985"></span>
+<span style="height: 4px; border-radius: 2px; background: #CBD5E1"></span>
+<span style="height: 4px; border-radius: 2px; background: #CBD5E1"></span>
+<span style="height: 4px; border-radius: 2px; background: #CBD5E1"></span>
+</div>
+<span style="font-size: 12px; color: #475569">Step 1 of 4 · about 5 minutes in all</span>
+</div>
+
+<h1 style="margin: 12px 0 0; font-family: &#x27;Wix Madefor Display&#x27;, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.3px">Your home</h1>
+<p style="margin: 0 0 8px; font-size: 14px; line-height: 1.4; color: #334155">This sets a fair daily water budget. You can change all of it later.</p>
+
+<section style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<h2 id="peopleLbl" style="margin: 0; font-size: 15px; font-weight: 600">People at home</h2>
+<span style="font-size: 12px; color: #475569">Children count too</span>
+</div>
+<div role="group" aria-labelledby="peopleLbl" style="display: flex; align-items: center; gap: 4px">
+<button type="button" aria-label="One fewer person" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<output aria-live="polite" style="min-width: 40px; text-align: center; font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 20px">4</output>
+<button type="button" aria-label="One more person" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button>
+</div>
+</div>
+<p style="margin: 0; padding-top: 12px; border-top: 1px solid #EEF2F6; font-size: 13px; line-height: 1.4; color: #334155">Daily budget <b style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; color: #075985">540 L</b> · 135 L a person, the CPHEEO norm for cities</p>
+</section>
+
+<section style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Where does your water come from?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+
+<button type="button" aria-pressed="true" style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #0284C7; background: #E0F2FE; color: #003350; font: 500 14px &#x27;Radio Canada Big&#x27;, sans-serif; display: inline-flex; align-items: center; gap: 6px; cursor: pointer"><svg width="14" height="14" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Municipal supply</button>
+
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font: 500 14px &#x27;Radio Canada Big&#x27;, sans-serif; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">Borewell</button>
+
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font: 500 14px &#x27;Radio Canada Big&#x27;, sans-serif; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">Tanker</button>
+
+<button type="button" aria-pressed="false" style="height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font: 500 14px &#x27;Radio Canada Big&#x27;, sans-serif; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">Society tank</button>
+
+</div>
+<span style="font-size: 12px; color: #475569">We’ll tell you when the municipal supply starts.</span>
+</section>
+
+<section style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 8px">
+<label for="rateInput" style="font-size: 15px; font-weight: 600">Water rate <span style="font-weight: 400; color: #475569">(optional)</span></label>
+<div class="ht-field" style="display: flex; align-items: center; gap: 8px; height: 48px; box-sizing: border-box; padding: 0 12px; border: 1px solid #CBD5E1; border-radius: 12px; background: #FFFFFF">
+<span aria-hidden="true" style="font-size: 15px; color: #475569">₹</span>
+<input id="rateInput" type="text" inputmode="decimal" value="50" style="flex: 1; min-width: 0; height: 44px; border: 0; background: transparent; color: #0F172A; font: 600 16px &#x27;Spline Sans Mono&#x27;, monospace">
+<span style="font-size: 14px; color: #475569">per 1,000 L</span>
+</div>
+<span style="font-size: 12px; color: #475569">From your water bill. Used for the monthly bill estimate.</span>
+</section>
+
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 24px; background: #F5F9FC">
+<a href="Onboard_Hub.html" style="height: 52px; border-radius: 16px; background: #075985; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none">Next: connect the valve box<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+</div>
+</div>
+</body>
+</html>

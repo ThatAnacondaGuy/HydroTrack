@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up: pair the tap lights</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&family=Radio+Canada+Big:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ht-anim{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F5F9FC; color: #0F172A; font-family: 'Radio Canada Big', system-ui, sans-serif">
+<div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; gap: 8px; margin-left: -10px">
+<a href="Onboard_Taps.dc.html" aria-label="Back to your taps" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0F172A; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></a>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<span style="height: 4px; border-radius: 2px; background: #075985"></span>
+<span style="height: 4px; border-radius: 2px; background: #075985"></span>
+<span style="height: 4px; border-radius: 2px; background: #075985"></span>
+<span style="height: 4px; border-radius: 2px; background: #075985"></span>
+</div>
+<span style="font-size: 12px; color: #475569">Step 4 of 4</span>
+</div>
+</div>
+
+<h1 style="margin: 12px 0 0; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.3px">Pair the tap lights</h1>
+<p style="margin: 0 0 8px; font-size: 14px; line-height: 1.4; color: #334155">Do this once per light, before you close it up.</p>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<ol aria-label="Tap lights" style="list-style: none; margin: 0; padding: 0; display: flex; gap: 10px">
+<sc-for list="{{badges}}" as="b" hint-placeholder-count="5">
+<li aria-label="{{b.aria}}" style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 20px; border: {{b.border}}; background: {{b.bg}}; color: {{b.ink}}; display: flex; align-items: center; justify-content: center; font: 600 14px 'Spline Sans Mono', monospace"><sc-if value="{{b.done}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if><sc-if value="{{b.open}}" hint-placeholder-val="{{ true }}">{{b.num}}</sc-if></li>
+</sc-for>
+</ol>
+<span style="font-size: 12px; color: #475569">{{pairedText}}</span>
+</div>
+
+<section aria-live="polite" style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 18px">{{cardTitle}}</h2>
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.4; color: #334155">
+<li>Open the light and find the small learn button on its receiver.</li>
+<li>Tap Start pairing. The valve box sends its code for 20 s, and its ring spins cyan.</li>
+<li>Press the learn button the way its leaflet says.</li>
+</ol>
+</sc-if>
+<div>
+<sc-if value="{{isIdle}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{start}}" style="width: 100%; height: 48px; border: 0; border-radius: 14px; background: #075985; color: #FFFFFF; font: 600 15px 'Radio Canada Big', sans-serif; cursor: pointer">Start pairing</button>
+</sc-if>
+<sc-if value="{{isSending}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">Sending the code…</span><span style="font-family: 'Spline Sans Mono', monospace; color: #475569">{{leftText}}</span></div>
+<span style="height: 6px; border-radius: 3px; background: #E0F2FE; overflow: hidden"><span class="ht-anim" style="display: block; height: 6px; width: {{barW}}; border-radius: 3px; background: #06B6D4; transition: width 1s linear"></span></span>
+<button type="button" onClick="{{confirm}}" style="margin-top: 4px; width: 100%; height: 48px; border: 0; border-radius: 14px; background: #075985; color: #FFFFFF; font: 600 15px 'Radio Canada Big', sans-serif; cursor: pointer">Its light blinked: paired</button>
+</div>
+</sc-if>
+<sc-if value="{{isCheck}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 600">Time’s up. Did its light blink?</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" onClick="{{retry}}" style="height: 48px; border: 1px solid #CBD5E1; border-radius: 14px; background: #FFFFFF; color: #0F172A; font: 600 15px 'Radio Canada Big', sans-serif; cursor: pointer">Try again</button>
+<button type="button" onClick="{{confirm}}" style="height: 48px; border: 0; border-radius: 14px; background: #075985; color: #FFFFFF; font: 600 15px 'Radio Canada Big', sans-serif; cursor: pointer">Yes, paired</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{isPaired}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; padding: 12px; border-radius: 12px; background: #DCFCE7; color: #14532D; font-size: 13px; line-height: 1.4">{{pairedMsg}}</p>
+<button type="button" onClick="{{next}}" style="width: 100%; height: 48px; border: 0; border-radius: 14px; background: #075985; color: #FFFFFF; font: 600 15px 'Radio Canada Big', sans-serif; cursor: pointer">{{nextLabel}}</button>
+</div>
+</sc-if>
+<sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 12px; border-radius: 12px; background: #DCFCE7; color: #14532D; font-size: 13px; line-height: 1.4">Turn any tap on. Its light glows green while you’re under today’s budget.</p>
+</sc-if>
+</div>
+</section>
+
+<section style="padding: 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600">Test all lights</h2>
+<div role="group" aria-label="Send a test colour" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{tests}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{c.send}}" aria-pressed="{{c.pressed}}" style="height: 44px; border: 1px solid {{c.border}}; border-radius: 12px; background: #FFFFFF; color: #0F172A; display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 13px 'Radio Canada Big', sans-serif; cursor: pointer"><span style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 5px; background: {{c.dot}}; border: 1.5px solid {{c.ring}}"></span>{{c.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #475569">{{testText}}</span>
+</section>
+
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 20px 24px; background: #F5F9FC">
+<a href="Main.dc.html" style="height: 52px; border-radius: 16px; background: #075985; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; text-decoration: none">Finish setup</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { current: 3, paired: 2, phase: 'idle', left: 20, test: '' };
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.state.phase !== 'sending') return;
+      if (this.state.left <= 1) { this.setState({ left: 0, phase: 'check' }); return; }
+      this.setState({ left: this.state.left - 1 });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const { current, paired, phase, left, test } = this.state;
+    const names = ['Bathroom basin', 'Bathroom bucket tap', 'Kitchen sink', 'Wash area', 'Garden'];
+    const allDone = current > names.length;
+    const badges = names.map((n, i) => {
+      const num = i + 1;
+      const done = num <= paired;
+      const now = !done && num === current;
+      return {
+        num: String(num), done, open: !done,
+        aria: 'Tap ' + num + (done ? ', paired' : now ? ', pairing now' : ', waiting'),
+        bg: done ? '#DCFCE7' : now ? '#FFFFFF' : '#F1F5F9',
+        border: done ? '1px solid #86EFAC' : now ? '2px solid #075985' : '1px solid #E2E8F0',
+        ink: done ? '#15803D' : now ? '#075985' : '#475569',
+      };
+    });
+    const colours = [['green', 'Green', '#16A34A'], ['amber', 'Amber', '#D97706'], ['red', 'Red', '#DC2626'], ['off', 'Off', '#FFFFFF']];
+    const tests = colours.map(([id, label, dot]) => ({
+      label, dot,
+      ring: id === 'off' ? '#64748B' : dot,
+      pressed: test === id ? 'true' : 'false',
+      border: test === id ? '#075985' : '#CBD5E1',
+      send: () => this.setState({ test: id }),
+    }));
+    const name = allDone ? '' : names[current - 1];
+    return {
+      badges, tests,
+      pairedText: paired + ' of ' + names.length + ' paired',
+      cardTitle: allDone ? 'All ' + names.length + ' tap lights paired' : 'Tap ' + current + ' · ' + name,
+      notDone: !allDone && phase !== 'paired',
+      isIdle: !allDone && phase === 'idle',
+      isSending: !allDone && phase === 'sending',
+      isCheck: !allDone && phase === 'check',
+      isPaired: !allDone && phase === 'paired',
+      allDone,
+      leftText: left + ' s',
+      barW: Math.round((left / 20) * 100) + '%',
+      pairedMsg: 'Paired. Turn Tap ' + current + ' on: its light should glow green.',
+      nextLabel: current < names.length ? 'Pair Tap ' + (current + 1) : 'Done',
+      start: () => this.setState({ phase: 'sending', left: 20 }),
+      confirm: () => this.setState({ phase: 'paired', paired: Math.max(paired, current) }),
+      retry: () => this.setState({ phase: 'idle', left: 20 }),
+      next: () => this.setState({ current: current + 1, phase: 'idle', left: 20 }),
+      testText: test === '' ? 'Each light should show the colour you pick.'
+        : test === 'off' ? 'Sent “off” to every light.'
+        : 'Sent ' + test + ' to every light.',
+    };
+  }
+}
+</script>
+</body>
+</html>

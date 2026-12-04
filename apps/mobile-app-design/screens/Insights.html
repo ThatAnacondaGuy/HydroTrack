@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights · HydroTrack app design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+</style>
+<style>@media (min-width: 430px){body{background:#E2E8F0;padding:24px 0;display:flex;justify-content:center}}</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F5F9FC; color: #0F172A; font-family: &#x27;Radio Canada Big&#x27;, system-ui, sans-serif">
+<div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-family: &#x27;Wix Madefor Display&#x27;, sans-serif; font-weight: 700; font-size: 22px">Insights</h1>
+<div role="group" aria-label="Period" style="display: flex; padding: 3px; border-radius: 12px; background: #E6EFF7">
+
+<button type="button" aria-pressed="false" style="height: 44px; min-width: 58px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: #475569; font: 600 13px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">Day</button>
+
+<button type="button" aria-pressed="true" style="height: 44px; min-width: 58px; padding: 0 10px; border: 0; border-radius: 10px; background: #FFFFFF; color: #075985; font: 600 13px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">Week</button>
+
+<button type="button" aria-pressed="false" style="height: 44px; min-width: 58px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: #475569; font: 600 13px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">Month</button>
+
+</div>
+</div>
+
+<div style="padding: 14px 16px; border-radius: 18px; background: #075985; color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #E0F2FE">This week</span>
+<span style="font-family: &#x27;Wix Madefor Display&#x27;, sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1">2,840 L</span>
+<span style="font-size: 13px; color: #E0F2FE">6% less than last week · daily average 421 L</span>
+</div>
+
+<div style="padding: 14px 14px 10px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0">
+<div style="position: relative; height: 112px">
+<div style="position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 10px">
+
+<div style="flex: 1; height: 71px; border-radius: 6px 6px 3px 3px; background: #D97706" title="Sun: 410 L"></div>
+
+<div style="flex: 1; height: 68px; border-radius: 6px 6px 3px 3px; background: #15803D" title="Mon: 395 L"></div>
+
+<div style="flex: 1; height: 73px; border-radius: 6px 6px 3px 3px; background: #D97706" title="Tue: 420 L"></div>
+
+<div style="flex: 1; height: 81px; border-radius: 6px 6px 3px 3px; background: #D97706" title="Wed: 470 L"></div>
+
+<div style="flex: 1; height: 89px; border-radius: 6px 6px 3px 3px; background: #D97706" title="Thu: 515 L"></div>
+
+<div style="flex: 1; height: 55px; border-radius: 6px 6px 3px 3px; background: #15803D" title="Fri: 318 L"></div>
+
+<div style="flex: 1; height: 54px; border-radius: 6px 6px 3px 3px; background: #15803D" title="Sat: 312 L"></div>
+
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 94px; border-top: 2px dashed #475569"></div>
+<span style="position: absolute; right: 0; bottom: 97px; font-size: 11px; color: #334155; background: #FFFFFF; padding: 0 4px">Daily budget 540 L</span>
+
+</div>
+<div style="display: flex; gap: 10px; margin-top: 6px">
+
+<span style="flex: 1; text-align: center; font-size: 11px; color: #475569">Sun</span>
+
+<span style="flex: 1; text-align: center; font-size: 11px; color: #475569">Mon</span>
+
+<span style="flex: 1; text-align: center; font-size: 11px; color: #475569">Tue</span>
+
+<span style="flex: 1; text-align: center; font-size: 11px; color: #475569">Wed</span>
+
+<span style="flex: 1; text-align: center; font-size: 11px; color: #475569">Thu</span>
+
+<span style="flex: 1; text-align: center; font-size: 11px; color: #475569">Fri</span>
+
+<span style="flex: 1; text-align: center; font-size: 11px; color: #475569">Sat</span>
+
+</div>
+<div style="display: flex; gap: 14px; margin-top: 8px; font-size: 11px; color: #475569">
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #15803D"></span>Under 75%</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #D97706"></span>75–100%</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #991B1B"></span>Over budget</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 12px; color: #475569">Bill this month</span>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 18px">₹575</span>
+<span style="font-size: 11px; color: #475569">₹0.05 a litre</span>
+</div>
+<div style="padding: 12px 14px; border-radius: 16px; background: #DCFCE7; border: 1px solid #BBF7D0; display: flex; flex-direction: column; gap: 3px; color: #14532D">
+<span style="font-size: 12px">Saved this month</span>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 18px">₹62</span>
+<span style="font-size: 11px">1,240 L saved</span>
+</div>
+</div>
+
+<div style="padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 600">By tap, this week</h2><a href="Taps.html" style="padding: 15px 0 15px 12px; margin: -15px 0; font-size: 12px; font-weight: 600">All 5 taps</a></div>
+
+<div style="display: grid; grid-template-columns: 26px minmax(0, 1fr) 64px; align-items: center; gap: 8px; font-size: 12px">
+<span style="width: 26px; height: 22px; border-radius: 7px; background: #E0F2FE; color: #003350; font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center">3</span>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Kitchen sink</span>
+<span style="height: 6px; border-radius: 3px; background: #E6EFF7"><span style="display: block; height: 6px; border-radius: 3px; width: 100%; background: #06B6D4"></span></span>
+</div>
+<span style="text-align: right; font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 500">909 L</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 26px minmax(0, 1fr) 64px; align-items: center; gap: 8px; font-size: 12px">
+<span style="width: 26px; height: 22px; border-radius: 7px; background: #E0F2FE; color: #003350; font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center">2</span>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Bathroom bucket tap</span>
+<span style="height: 6px; border-radius: 3px; background: #E6EFF7"><span style="display: block; height: 6px; border-radius: 3px; width: 75%; background: #06B6D4"></span></span>
+</div>
+<span style="text-align: right; font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 500">682 L</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 26px minmax(0, 1fr) 64px; align-items: center; gap: 8px; font-size: 12px">
+<span style="width: 26px; height: 22px; border-radius: 7px; background: #E2E8F0; color: #475569; font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center">–</span>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Toilets and washer (main pipe)</span>
+<span style="height: 6px; border-radius: 3px; background: #E6EFF7"><span style="display: block; height: 6px; border-radius: 3px; width: 47%; background: #94A3B8"></span></span>
+</div>
+<span style="text-align: right; font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 500">425 L</span>
+</div>
+
+<div style="display: grid; grid-template-columns: 26px minmax(0, 1fr) 64px; align-items: center; gap: 8px; font-size: 12px">
+<span style="width: 26px; height: 22px; border-radius: 7px; background: #E0F2FE; color: #003350; font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center">1</span>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Bathroom basin</span>
+<span style="height: 6px; border-radius: 3px; background: #E6EFF7"><span style="display: block; height: 6px; border-radius: 3px; width: 44%; background: #06B6D4"></span></span>
+</div>
+<span style="text-align: right; font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 500">398 L</span>
+</div>
+
+</div>
+
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #334155">
+<svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span><b style="font-weight: 600; color: #0F172A">Night leak check passed.</b> Water stopped for at least 10 minutes between 1 and 5 am.</span>
+</div>
+
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 78px; box-sizing: border-box; padding: 8px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2E8F0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="Main.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg></span>Home</a>
+<a href="Insights.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #075985; font-size: 11px; font-weight: 600"><span style="width: 52px; height: 30px; border-radius: 15px; background: #E0F2FE; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"></path><path d="M11 20V5"></path><path d="M17 20v-6"></path><path d="M3 20h18"></path></svg></span>Insights</a>
+<a href="Taps.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h9a5 5 0 0 1 5 5v1"></path><path d="M7 5h6"></path><path d="M10 5v4"></path><path d="M18.5 19.5c0 1-.7 1.7-1.5 1.7s-1.5-.7-1.5-1.7c0-.9 1.5-2.5 1.5-2.5s1.5 1.6 1.5 2.5z"></path></svg></span>Taps</a>
+<a href="Rewards.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 6h3v2a3 3 0 0 1-3 3"></path><path d="M7 6H4v2a3 3 0 0 0 3 3"></path></svg></span>Rewards</a>
+<a href="Me.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>Me</a>
+</nav>
+</div>
+</body>
+</html>

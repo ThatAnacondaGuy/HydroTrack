@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alerts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&family=Radio+Canada+Big:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; padding: 12px 20px 24px; background: #F5F9FC; color: #0F172A; font-family: 'Radio Canada Big', system-ui, sans-serif; display: flex; flex-direction: column; gap: 10px">
+
+<div style="display: flex; align-items: center; gap: 4px; margin: 0 -10px">
+<a href="Main.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0F172A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 22px">Alerts</h1>
+<a href="Me.dc.html" aria-label="Alert settings" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0F172A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9"></path><path d="M17 7h3"></path><circle cx="15" cy="7" r="2"></circle><path d="M4 17h3"></path><path d="M11 17h9"></path><circle cx="9" cy="17" r="2"></circle></svg></a>
+</div>
+
+<h2 style="margin: 6px 0 0; font-size: 15px; font-weight: 600">New · {{newCount}}</h2>
+
+<sc-if value="{{dripOpen}}" hint-placeholder-val="{{ true }}">
+<article style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #FCD34D; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 36px; height: 36px; border-radius: 18px; background: #FEF3C7; color: #B45309; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h9a5 5 0 0 1 5 5v1"></path><path d="M7 5h6"></path><path d="M10 5v4"></path><path d="M18.5 19.5c0 1-.7 1.7-1.5 1.7s-1.5-.7-1.5-1.7c0-.9 1.5-2.5 1.5-2.5s1.5 1.6 1.5 2.5z"></path></svg></span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Tap 2 · Bathroom is dripping</h3>
+<span style="font-size: 12px; color: #475569">Since 9:52 am · its light is blinking amber</span>
+</div>
+</div>
+<p style="margin: 0 0 0 48px; font-size: 13px; line-height: 1.35; color: #334155">Turn it fully off. This alert clears itself once the tap is dry.</p>
+<button type="button" onClick="{{markFixed}}" style="margin-left: 48px; height: 44px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font: 600 14px 'Radio Canada Big', sans-serif; cursor: pointer">I’ve turned it off</button>
+</article>
+</sc-if>
+<sc-if value="{{dripFixed}}" hint-placeholder-val="{{ false }}">
+<article style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #BBF7D0; display: flex; gap: 12px; align-items: center">
+<span style="width: 36px; height: 36px; border-radius: 18px; background: #DCFCE7; color: #15803D; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Tap 2 · Bathroom fixed</h3>
+<span style="font-size: 12px; color: #475569">Just now · its light is off again</span>
+</div>
+<button type="button" onClick="{{undoFixed}}" style="height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: transparent; color: #075985; font: 600 13px 'Radio Canada Big', sans-serif; cursor: pointer">Undo</button>
+</article>
+</sc-if>
+
+<article style="padding: 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<span style="width: 36px; height: 36px; border-radius: 18px; background: #E0F2FE; color: #075985; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"></path><path d="M2 19c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"></path><path d="M12 3v6"></path><path d="M9.5 6.5 12 9l2.5-2.5"></path></svg></span>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Water supply started</h3>
+<span style="font-size: 12px; color: #475569">6:12 am · pressure back on the main pipe</span>
+</div>
+</div>
+<p style="margin: 0 0 0 48px; font-size: 13px; line-height: 1.35; color: #334155">A good time to fill the tank and buckets.</p>
+</article>
+
+<h2 style="margin: 12px 0 0; font-size: 15px; font-weight: 600">Earlier</h2>
+
+<ul style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px">
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-bottom: 1px solid #EEF2F6">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: #FEE2E2; color: #B91C1C; display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2.5"></path><path d="M9 2h6"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">Tap 5 · Garden left running</span>
+<span style="font-size: 12px; color: #475569">Thu 5:47 pm · valve shut after 22 min</span>
+</div>
+</li>
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-bottom: 1px solid #EEF2F6">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: #FEF3C7; color: #B45309; display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"></path><path d="m12 16 3.5-3.5"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">75% of the day’s budget used</span>
+<span style="font-size: 12px; color: #475569">Thu 6:40 pm · tap lights turned amber</span>
+</div>
+</li>
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-bottom: 1px solid #EEF2F6">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: #FEF3C7; color: #B45309; display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">Possible leak at night</span>
+<span style="font-size: 12px; color: #475569">Wed 5:00 am · water never stopped 1–5 am</span>
+</div>
+</li>
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-bottom: 1px solid #EEF2F6">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: #FEF3C7; color: #B45309; display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"></path><path d="M10 3v6.5L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9.5V3"></path><path d="M7.5 15h9"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">TDS above 500 ppm (BIS IS 10500)</span>
+<span style="font-size: 12px; color: #475569">Tue 7:10 am · 520 ppm, normal again by 8:30</span>
+</div>
+</li>
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: #EDE9FE; color: #6D28D9; display: flex; align-items: center; justify-content: center; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">Water ran while you were away</span>
+<span style="font-size: 12px; color: #475569">Sun 3:15 pm · valve shut after 5 s</span>
+</div>
+</li>
+</ul>
+
+<a href="Me.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 13px; font-weight: 600; text-decoration: none">Choose which alerts reach your phone</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { fixed: false };
+  renderVals() {
+    const fixed = this.state.fixed;
+    return {
+      dripOpen: !fixed,
+      dripFixed: fixed,
+      newCount: fixed ? '1' : '2',
+      markFixed: () => this.setState({ fixed: true }),
+      undoFixed: () => this.setState({ fixed: false }),
+    };
+  }
+}
+</script>
+</body>
+</html>

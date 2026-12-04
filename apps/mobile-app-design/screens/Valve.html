@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valve box · HydroTrack app design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ht-anim{transition:none!important}}
+</style>
+<style>@media (min-width: 430px){body{background:#E2E8F0;padding:24px 0;display:flex;justify-content:center}}</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; padding: 12px 20px 24px; background: #F5F9FC; color: #0F172A; font-family: &#x27;Radio Canada Big&#x27;, system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; gap: 4px; margin: 0 -10px 4px">
+<a href="Main.html" aria-label="Back to home" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0F172A; flex: none"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></a>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+<h1 style="margin: 0; font-family: &#x27;Wix Madefor Display&#x27;, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.2px">Valve box</h1>
+<span style="font-size: 12px; color: #475569; display: inline-flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #16A34A"></span>Online on home Wi-Fi · works without internet</span>
+</div>
+</div>
+
+<section aria-label="Main valve" style="padding: 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="64" height="64" viewbox="0 0 64 64" role="img" aria-label="Water on" style="flex: none">
+<rect x="2" y="25" width="20" height="14" rx="3" fill="#7DD3FC"></rect>
+<rect class="ht-anim" x="42" y="25" width="20" height="14" rx="3" fill="#7DD3FC" style="transition: fill 600ms ease"></rect>
+<circle cx="32" cy="32" r="15" fill="#FFFFFF" stroke="#075985" stroke-width="2.5"></circle>
+<g class="ht-anim" style="transform-origin: 32px 32px; transform: rotate(0deg); transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1)"><rect x="19" y="28" width="26" height="8" rx="4" fill="#075985"></rect></g>
+</svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: &#x27;Wix Madefor Display&#x27;, sans-serif; font-weight: 700; font-size: 22px; color: #0F172A">Water on</h2>
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: #475569">Valve open · the ring on the box glows dim white</p>
+</div>
+</div>
+<div>
+
+<button type="button" style="width: 100%; height: 52px; border: 0; border-radius: 14px; background: #075985; color: #FFFFFF; font: 600 15px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">Close water</button>
+
+
+
+
+</div>
+</section>
+
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 16px; border-bottom: 1px solid #EEF2F6">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Away mode</span>
+<span style="font-size: 12px; line-height: 1.35; color: #475569">Closes the valve if water runs for 5 s while everyone is out</span>
+</div>
+<button type="button" role="switch" aria-checked="false" aria-label="Away mode" style="width: 60px; height: 44px; flex: none; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end; cursor: pointer">
+<span class="ht-anim" style="position: relative; width: 52px; height: 32px; border-radius: 16px; background: #64748B; transition: background 200ms ease"><span class="ht-anim" style="position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25); transition: left 200ms cubic-bezier(0.16, 1, 0.3, 1)"></span></span>
+</button>
+</div>
+<div style="padding: 14px 10px 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Close a tap left running</span>
+<span style="font-size: 12px; line-height: 1.35; color: #475569">Warns you, then closes after 20 min of non-stop flow</span>
+</div>
+<button type="button" role="switch" aria-checked="true" aria-label="Close a tap left running" style="width: 60px; height: 44px; flex: none; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end; cursor: pointer">
+<span class="ht-anim" style="position: relative; width: 52px; height: 32px; border-radius: 16px; background: #075985; transition: background 200ms ease"><span class="ht-anim" style="position: absolute; top: 3px; left: 23px; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25); transition: left 200ms cubic-bezier(0.16, 1, 0.3, 1)"></span></span>
+</button>
+</div>
+
+<div role="group" aria-label="Close after" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; margin-right: 6px; border-radius: 12px; background: #E6EFF7">
+
+<button type="button" aria-pressed="false" style="height: 44px; border: 0; border-radius: 10px; background: transparent; color: #475569; font: 600 13px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">10 min</button>
+
+<button type="button" aria-pressed="true" style="height: 44px; border: 0; border-radius: 10px; background: #FFFFFF; color: #075985; font: 600 13px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">20 min</button>
+
+<button type="button" aria-pressed="false" style="height: 44px; border: 0; border-radius: 10px; background: transparent; color: #475569; font: 600 13px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">30 min</button>
+
+</div>
+
+</div>
+</div>
+
+<h2 style="margin: 8px 0 0; font-size: 15px; font-weight: 600">In the valve box now</h2>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-bottom: 1px solid #EEF2F6">
+<span style="flex: 1; font-size: 14px">Flow</span>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 14px">6.2 L/min</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-bottom: 1px solid #EEF2F6">
+<span style="flex: 1; font-size: 14px">Water temperature</span>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 14px">25.0 °C</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px">Dissolved solids (TDS)</span>
+<span style="font-size: 12px; line-height: 1.35; color: #475569"><b style="font-weight: 600; color: #15803D">Good</b> · limit 500 ppm (BIS IS 10500)</span>
+</span>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 14px">190 ppm</span>
+</div>
+</div>
+
+<a href="Taps.html" style="display: flex; align-items: center; gap: 12px; min-height: 60px; box-sizing: border-box; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; text-decoration: none; color: #0F172A">
+<span style="width: 36px; height: 36px; border-radius: 18px; background: #DCFCE7; color: #15803D; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="m17.7 17.7 1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m4.9 19.1 1.4-1.4"></path><path d="m17.7 6.3 1.4-1.4"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Tap lights</span>
+<span style="font-size: 12px; color: #475569">5 paired · glowing green while water runs</span>
+</span>
+<svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+
+</div>
+</body>
+</html>

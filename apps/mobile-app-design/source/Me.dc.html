@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Me</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&family=Radio+Canada+Big:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ht-anim{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F5F9FC; color: #0F172A; font-family: 'Radio Canada Big', system-ui, sans-serif">
+<div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 8px">
+
+<h1 style="margin: 0 0 4px; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.2px">Me</h1>
+
+<h2 style="margin: 8px 0 0; font-size: 15px; font-weight: 600">Your home</h2>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden">
+<a href="Onboard_Home.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF2F6; text-decoration: none; color: #0F172A">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Tulsi home</span><span style="font-size: 12px; color: #475569">4 people · 540 L a day · ₹50 per 1,000 L</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+<a href="Valve.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 14px; border-bottom: 1px solid #EEF2F6; text-decoration: none; color: #0F172A">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Valve box 3A5C1</span><span style="font-size: 12px; color: #475569; display: inline-flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #16A34A"></span>Online · works without internet</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+<a href="Taps.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 56px; box-sizing: border-box; padding: 8px 14px; text-decoration: none; color: #0F172A">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Tap lights</span><span style="font-size: 12px; color: #475569">5 paired · <b style="font-weight: 600; color: #B45309">Tap 5 needs new cells</b></span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+</div>
+
+<h2 style="margin: 8px 0 0; font-size: 15px; font-weight: 600">Alerts on this phone</h2>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 4px 14px; border-bottom: 1px solid #EEF2F6">
+<span style="flex: 1; font-size: 15px">Burst, left running, away</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #475569"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Always on</span>
+</div>
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 4px 4px 4px 14px; border-bottom: {{a.line}}">
+<span style="flex: 1; font-size: 15px">{{a.label}}</span>
+<button type="button" role="switch" aria-checked="{{a.checked}}" aria-label="{{a.label}}" onClick="{{a.toggle}}" style="width: 64px; height: 44px; flex: none; border: 0; padding: 0 6px 0 0; background: transparent; display: flex; align-items: center; justify-content: flex-end; cursor: pointer">
+<span class="ht-anim" style="position: relative; width: 52px; height: 32px; border-radius: 16px; background: {{a.track}}; transition: background 200ms ease"><span class="ht-anim" style="position: absolute; top: 3px; left: {{a.knob}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25); transition: left 200ms cubic-bezier(0.16, 1, 0.3, 1)"></span></span>
+</button>
+</div>
+</sc-for>
+</div>
+
+<h2 style="margin: 8px 0 0; font-size: 15px; font-weight: 600">Sharing</h2>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden">
+<sc-for list="{{sharing}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 60px; box-sizing: border-box; padding: 6px 4px 6px 14px; border-bottom: {{s.line}}">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">{{s.label}}</span><span style="font-size: 12px; color: #475569">{{s.caption}}</span></span>
+<button type="button" role="switch" aria-checked="{{s.checked}}" aria-label="{{s.label}}" onClick="{{s.toggle}}" style="width: 64px; height: 44px; flex: none; border: 0; padding: 0 6px 0 0; background: transparent; display: flex; align-items: center; justify-content: flex-end; cursor: pointer">
+<span class="ht-anim" style="position: relative; width: 52px; height: 32px; border-radius: 16px; background: {{s.track}}; transition: background 200ms ease"><span class="ht-anim" style="position: absolute; top: 3px; left: {{s.knob}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25); transition: left 200ms cubic-bezier(0.16, 1, 0.3, 1)"></span></span>
+</button>
+</div>
+</sc-for>
+</div>
+
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 78px; box-sizing: border-box; padding: 8px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2E8F0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg></span>Home</a>
+<a href="Insights.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"></path><path d="M11 20V5"></path><path d="M17 20v-6"></path><path d="M3 20h18"></path></svg></span>Insights</a>
+<a href="Taps.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h9a5 5 0 0 1 5 5v1"></path><path d="M7 5h6"></path><path d="M10 5v4"></path><path d="M18.5 19.5c0 1-.7 1.7-1.5 1.7s-1.5-.7-1.5-1.7c0-.9 1.5-2.5 1.5-2.5s1.5 1.6 1.5 2.5z"></path></svg></span>Taps</a>
+<a href="Rewards.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 6h3v2a3 3 0 0 1-3 3"></path><path d="M7 6H4v2a3 3 0 0 0 3 3"></path></svg></span>Rewards</a>
+<a href="Me.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #075985; font-size: 11px; font-weight: 600"><span style="width: 52px; height: 30px; border-radius: 15px; background: #E0F2FE; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>Me</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { drips: true, supply: true, budget: true, quality: true, board: true, sync: false };
+  renderVals() {
+    const s = this.state;
+    const sw = (key, extra) => Object.assign({
+      checked: s[key] ? 'true' : 'false',
+      track: s[key] ? '#075985' : '#64748B',
+      knob: s[key] ? '23px' : '3px',
+      toggle: () => this.setState({ [key]: !s[key] }),
+    }, extra);
+    const alertRows = [['drips', 'Leaks and drips'], ['supply', 'Water supply started'], ['budget', '75% of the daily budget'], ['quality', 'Water quality (TDS)']];
+    return {
+      alerts: alertRows.map(([key, label], i) => sw(key, { label, line: i < alertRows.length - 1 ? '1px solid #EEF2F6' : '0' })),
+      sharing: [
+        sw('board', { label: 'Society leaderboard', caption: s.board ? 'Shown as Tulsi, litres a person only' : 'Off: your home is hidden', line: '1px solid #EEF2F6' }),
+        sw('sync', { label: 'Sync to the HydroTrack dashboard', caption: s.sync ? 'On: usage goes to the dashboard' : 'Off: data stays on the box and this phone', line: '0' }),
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
