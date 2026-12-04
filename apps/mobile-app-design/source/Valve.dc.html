@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valve box</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&family=Radio+Canada+Big:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.ht-anim{transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; padding: 12px 20px 24px; background: #F5F9FC; color: #0F172A; font-family: 'Radio Canada Big', system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; gap: 4px; margin: 0 -10px 4px">
+<a href="Main.dc.html" aria-label="Back to home" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0F172A; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></a>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 1px">
+<h1 style="margin: 0; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.2px">Valve box</h1>
+<span style="font-size: 12px; color: #475569; display: inline-flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #16A34A"></span>Online on home Wi-Fi · works without internet</span>
+</div>
+</div>
+
+<section aria-label="Main valve" style="padding: 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="{{valveTitle}}" style="flex: none">
+<rect x="2" y="25" width="20" height="14" rx="3" fill="#7DD3FC"></rect>
+<rect class="ht-anim" x="42" y="25" width="20" height="14" rx="3" fill="{{downFill}}" style="transition: fill 600ms ease"></rect>
+<circle cx="32" cy="32" r="15" fill="#FFFFFF" stroke="{{valveInk}}" stroke-width="2.5"></circle>
+<g class="ht-anim" style="transform-origin: 32px 32px; transform: {{boreAngle}}; transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1)"><rect x="19" y="28" width="26" height="8" rx="4" fill="{{valveInk}}"></rect></g>
+</svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 22px; color: {{titleInk}}">{{valveTitle}}</h2>
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: #475569">{{valveCap}}</p>
+</div>
+</div>
+<div>
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{askClose}}" style="width: 100%; height: 52px; border: 0; border-radius: 14px; background: #075985; color: #FFFFFF; font: 600 15px 'Radio Canada Big', sans-serif; cursor: pointer">Close water</button>
+</sc-if>
+<sc-if value="{{isConfirm}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" onClick="{{cancel}}" style="height: 52px; border: 1px solid #CBD5E1; border-radius: 14px; background: #FFFFFF; color: #0F172A; font: 600 15px 'Radio Canada Big', sans-serif; cursor: pointer">Cancel</button>
+<button type="button" onClick="{{doClose}}" style="height: 52px; border: 0; border-radius: 14px; background: #B91C1C; color: #FFFFFF; font: 600 15px 'Radio Canada Big', sans-serif; cursor: pointer">Close now</button>
+</div>
+</sc-if>
+<sc-if value="{{isMoving}}" hint-placeholder-val="{{ false }}">
+<button type="button" disabled style="width: 100%; height: 52px; border: 0; border-radius: 14px; background: #F1F5F9; color: #475569; font: 600 15px 'Radio Canada Big', sans-serif; cursor: progress">{{movingLabel}}</button>
+</sc-if>
+<sc-if value="{{isClosed}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{doOpen}}" style="width: 100%; height: 52px; border: 0; border-radius: 14px; background: #075985; color: #FFFFFF; font: 600 15px 'Radio Canada Big', sans-serif; cursor: pointer">Open water</button>
+</sc-if>
+</div>
+</section>
+
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 16px; border-bottom: 1px solid #EEF2F6">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Away mode</span>
+<span style="font-size: 12px; line-height: 1.35; color: #475569">Closes the valve if water runs for 5 s while everyone is out</span>
+</div>
+<button type="button" role="switch" aria-checked="{{awayChecked}}" aria-label="Away mode" onClick="{{toggleAway}}" style="width: 60px; height: 44px; flex: none; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end; cursor: pointer">
+<span class="ht-anim" style="position: relative; width: 52px; height: 32px; border-radius: 16px; background: {{awayTrack}}; transition: background 200ms ease"><span class="ht-anim" style="position: absolute; top: 3px; left: {{awayKnob}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25); transition: left 200ms cubic-bezier(0.16, 1, 0.3, 1)"></span></span>
+</button>
+</div>
+<div style="padding: 14px 10px 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Close a tap left running</span>
+<span style="font-size: 12px; line-height: 1.35; color: #475569">{{autoCap}}</span>
+</div>
+<button type="button" role="switch" aria-checked="{{autoChecked}}" aria-label="Close a tap left running" onClick="{{toggleAuto}}" style="width: 60px; height: 44px; flex: none; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: flex-end; cursor: pointer">
+<span class="ht-anim" style="position: relative; width: 52px; height: 32px; border-radius: 16px; background: {{autoTrack}}; transition: background 200ms ease"><span class="ht-anim" style="position: absolute; top: 3px; left: {{autoKnob}}; width: 26px; height: 26px; border-radius: 13px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25); transition: left 200ms cubic-bezier(0.16, 1, 0.3, 1)"></span></span>
+</button>
+</div>
+<sc-if value="{{autoOn}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Close after" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; margin-right: 6px; border-radius: 12px; background: #E6EFF7">
+<sc-for list="{{limits}}" as="l" hint-placeholder-count="3">
+<button type="button" onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="height: 44px; border: 0; border-radius: 10px; background: {{l.bg}}; color: {{l.ink}}; font: 600 13px 'Radio Canada Big', sans-serif; cursor: pointer">{{l.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+
+<h2 style="margin: 8px 0 0; font-size: 15px; font-weight: 600">In the valve box now</h2>
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-bottom: 1px solid #EEF2F6">
+<span style="flex: 1; font-size: 14px">Flow</span>
+<span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px">6.2 L/min</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; border-bottom: 1px solid #EEF2F6">
+<span style="flex: 1; font-size: 14px">Water temperature</span>
+<span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px">25.0 °C</span>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px">Dissolved solids (TDS)</span>
+<span style="font-size: 12px; line-height: 1.35; color: #475569"><b style="font-weight: 600; color: #15803D">Good</b> · limit 500 ppm (BIS IS 10500)</span>
+</span>
+<span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px">190 ppm</span>
+</div>
+</div>
+
+<a href="Taps.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 60px; box-sizing: border-box; padding: 10px 14px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; text-decoration: none; color: #0F172A">
+<span style="width: 36px; height: 36px; border-radius: 18px; background: #DCFCE7; color: #15803D; display: flex; align-items: center; justify-content: center; flex: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="m17.7 17.7 1.4 1.4"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m4.9 19.1 1.4-1.4"></path><path d="m17.7 6.3 1.4-1.4"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 600">Tap lights</span>
+<span style="font-size: 12px; color: #475569">5 paired · glowing green while water runs</span>
+</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { valve: 'open', away: false, auto: true, limit: 20 };
+  componentWillUnmount() { clearTimeout(this.timer); }
+  move(to) {
+    this.setState({ valve: to === 'closed' ? 'closing' : 'opening' });
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.setState({ valve: to }), 2500);
+  }
+  renderVals() {
+    const { valve, away, auto, limit } = this.state;
+    const V = {
+      open: { title: 'Water on', ink: '#075985', down: '#7DD3FC', angle: '0deg', tc: '#0F172A', cap: 'Valve open · the ring on the box glows dim white' },
+      confirm: { title: 'Close the water?', ink: '#075985', down: '#7DD3FC', angle: '0deg', tc: '#0F172A', cap: 'Every tap in the home stops within a few seconds.' },
+      closing: { title: 'Closing…', ink: '#B45309', down: '#BAE6FD', angle: '45deg', tc: '#92400E', cap: 'The ring on the box spins amber while the valve turns' },
+      closed: { title: 'Water off', ink: '#B91C1C', down: '#E2E8F0', angle: '90deg', tc: '#991B1B', cap: 'Closed at 10:31 am from this phone · the ring glows red' },
+      opening: { title: 'Opening…', ink: '#B45309', down: '#BAE6FD', angle: '45deg', tc: '#92400E', cap: 'The ring on the box spins amber while the valve turns' },
+    }[valve];
+    const limits = [10, 20, 30].map((m) => ({
+      label: m + ' min',
+      pressed: limit === m ? 'true' : 'false',
+      bg: limit === m ? '#FFFFFF' : 'transparent',
+      ink: limit === m ? '#075985' : '#475569',
+      pick: () => this.setState({ limit: m }),
+    }));
+    return {
+      valveTitle: V.title, valveCap: V.cap, valveInk: V.ink, downFill: V.down, titleInk: V.tc,
+      boreAngle: 'rotate(' + V.angle + ')',
+      isOpen: valve === 'open',
+      isConfirm: valve === 'confirm',
+      isMoving: valve === 'closing' || valve === 'opening',
+      isClosed: valve === 'closed',
+      movingLabel: valve === 'closing' ? 'Closing…' : 'Opening…',
+      askClose: () => this.setState({ valve: 'confirm' }),
+      cancel: () => this.setState({ valve: 'open' }),
+      doClose: () => this.move('closed'),
+      doOpen: () => this.move('open'),
+      awayChecked: away ? 'true' : 'false',
+      awayTrack: away ? '#7C3AED' : '#64748B',
+      awayKnob: away ? '23px' : '3px',
+      toggleAway: () => this.setState({ away: !away }),
+      autoOn: auto,
+      autoChecked: auto ? 'true' : 'false',
+      autoTrack: auto ? '#075985' : '#64748B',
+      autoKnob: auto ? '23px' : '3px',
+      toggleAuto: () => this.setState({ auto: !auto }),
+      autoCap: auto ? 'Warns you, then closes after ' + limit + ' min of non-stop flow' : 'Off: you still get a warning, but the water stays on',
+      limits,
+    };
+  }
+}
+</script>
+</body>
+</html>

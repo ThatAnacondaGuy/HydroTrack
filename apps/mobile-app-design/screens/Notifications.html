@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone notifications · HydroTrack app design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#BAE6FD}a:hover{color:#E0F2FE}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #7DD3FC;outline-offset:2px}
+</style>
+<style>@media (min-width: 430px){body{background:#E2E8F0;padding:24px 0;display:flex;justify-content:center}}</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; padding: 24px 16px; background: #0F2A44; color: #FFFFFF; font-family: &#x27;Radio Canada Big&#x27;, system-ui, sans-serif; display: flex; flex-direction: column; gap: 8px">
+
+<h1 style="margin: 0; font-family: &#x27;Wix Madefor Display&#x27;, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.2px">When the app is closed</h1>
+<p style="margin: 0; font-size: 14px; color: #BAE6FD">Three levels, so urgent ones stand out.</p>
+
+<h2 style="margin: 12px 0 0; font-size: 13px; font-weight: 600; color: #BAE6FD">Urgent · sound and vibration</h2>
+
+<article style="padding: 12px; border-radius: 16px; background: #FFFFFF; color: #0F172A; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #475569">
+<span style="width: 20px; height: 20px; border-radius: 5px; background: #075985; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.4 2.5-6.4 5.5-10z" fill="#FFFFFF"></path></svg></span>
+<span style="font-weight: 600; color: #334155">HydroTrack</span>
+<span style="margin-left: auto">now</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Possible burst pipe · valve closed</h3>
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: #334155">Pressure dropped fast while water rushed out at 24 L/min. Check for flooding before you open it.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="height: 44px; border: 0; border-radius: 10px; background: #075985; color: #FFFFFF; font: 600 14px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">Keep closed</button>
+<button type="button" style="height: 44px; border: 0; border-radius: 10px; background: #F1F5F9; color: #075985; font: 600 14px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">Open valve</button>
+</div>
+
+</article>
+
+<article style="padding: 12px; border-radius: 16px; background: #FFFFFF; color: #0F172A; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #475569">
+<span style="width: 20px; height: 20px; border-radius: 5px; background: #075985; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.4 2.5-6.4 5.5-10z" fill="#FFFFFF"></path></svg></span>
+<span style="font-weight: 600; color: #334155">HydroTrack</span>
+<span style="margin-left: auto">now</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Tap 3 · Kitchen running for 20 min</h3>
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: #334155">The valve closes in 2:00 unless someone is using it.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="height: 44px; border: 0; border-radius: 10px; background: #075985; color: #FFFFFF; font: 600 14px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">It’s me, keep on</button>
+<button type="button" style="height: 44px; border: 0; border-radius: 10px; background: #F1F5F9; color: #075985; font: 600 14px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">Close now</button>
+</div>
+
+</article>
+
+<h2 style="margin: 12px 0 0; font-size: 13px; font-weight: 600; color: #BAE6FD">Important · vibration only</h2>
+
+<article style="padding: 12px; border-radius: 16px; background: #FFFFFF; color: #0F172A; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #475569">
+<span style="width: 20px; height: 20px; border-radius: 5px; background: #075985; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.4 2.5-6.4 5.5-10z" fill="#FFFFFF"></path></svg></span>
+<span style="font-weight: 600; color: #334155">HydroTrack</span>
+<span style="margin-left: auto">5:00 am</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Possible leak at night</h3>
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: #334155">Water never stopped between 1 and 5 am. Check toilets and taps for a slow leak.</p>
+</div>
+</article>
+
+<h2 style="margin: 12px 0 0; font-size: 13px; font-weight: 600; color: #BAE6FD">Quiet · no sound</h2>
+
+<article style="padding: 12px; border-radius: 16px; background: #FFFFFF; color: #0F172A; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #475569">
+<span style="width: 20px; height: 20px; border-radius: 5px; background: #075985; display: flex; align-items: center; justify-content: center; flex: none"><svg width="12" height="12" viewbox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.4 2.5-6.4 5.5-10z" fill="#FFFFFF"></path></svg></span>
+<span style="font-weight: 600; color: #334155">HydroTrack</span>
+<span style="margin-left: auto">6:12 am</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-size: 15px; font-weight: 600">Water supply started</h3>
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: #334155">A good time to fill the tank and buckets.</p>
+</div>
+</article>
+
+<a href="Me.html" style="margin-top: 8px; min-height: 44px; display: flex; align-items: center; font-size: 13px; font-weight: 600">Change what reaches your phone in Me</a>
+
+</div>
+</body>
+</html>

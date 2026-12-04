@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insights</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&family=Radio+Canada+Big:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F5F9FC; color: #0F172A; font-family: 'Radio Canada Big', system-ui, sans-serif">
+<div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 22px">Insights</h1>
+<div role="group" aria-label="Period" style="display: flex; padding: 3px; border-radius: 12px; background: #E6EFF7">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="height: 44px; min-width: 58px; padding: 0 10px; border: 0; border-radius: 10px; background: {{t.bg}}; color: {{t.ink}}; font: 600 13px 'Radio Canada Big', sans-serif; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="padding: 14px 16px; border-radius: 18px; background: #075985; color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: #E0F2FE">{{periodLabel}}</span>
+<span style="font-family: 'Wix Madefor Display', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1">{{total}}</span>
+<span style="font-size: 13px; color: #E0F2FE">{{compare}}</span>
+</div>
+
+<div style="padding: 14px 14px 10px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0">
+<div style="position: relative; height: 112px">
+<div style="position: absolute; inset: 0; display: flex; align-items: flex-end; gap: {{barGap}}">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="7">
+<div style="flex: 1; height: {{b.h}}; border-radius: 6px 6px 3px 3px; background: {{b.color}}" title="{{b.title}}"></div>
+</sc-for>
+</div>
+<sc-if value="{{showBudget}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; right: 0; bottom: {{budgetBottom}}; border-top: 2px dashed #475569"></div>
+<span style="position: absolute; right: 0; bottom: {{budgetLabelBottom}}; font-size: 11px; color: #334155; background: #FFFFFF; padding: 0 4px">{{budgetLabel}}</span>
+</sc-if>
+</div>
+<div style="display: flex; gap: {{barGap}}; margin-top: 6px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="7">
+<span style="flex: 1; text-align: center; font-size: 11px; color: #475569">{{b.label}}</span>
+</sc-for>
+</div>
+<div style="display: flex; gap: 14px; margin-top: 8px; font-size: 11px; color: #475569">
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #15803D"></span>Under 75%</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #D97706"></span>75–100%</span>
+<span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 3px; background: #991B1B"></span>Over budget</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="padding: 12px 14px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-size: 12px; color: #475569">Bill this month</span>
+<span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 18px">₹575</span>
+<span style="font-size: 11px; color: #475569">₹0.05 a litre</span>
+</div>
+<div style="padding: 12px 14px; border-radius: 16px; background: #DCFCE7; border: 1px solid #BBF7D0; display: flex; flex-direction: column; gap: 3px; color: #14532D">
+<span style="font-size: 12px">Saved this month</span>
+<span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 18px">₹62</span>
+<span style="font-size: 11px">1,240 L saved</span>
+</div>
+</div>
+
+<div style="padding: 14px; border-radius: 18px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 15px; font-weight: 600">By tap, this week</h2><a href="Taps.dc.html" style="padding: 15px 0 15px 12px; margin: -15px 0; font-size: 12px; font-weight: 600">All 5 taps</a></div>
+<sc-for list="{{taps}}" as="t" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 26px minmax(0, 1fr) 64px; align-items: center; gap: 8px; font-size: 12px">
+<span style="width: 26px; height: 22px; border-radius: 7px; background: {{t.tagBg}}; color: {{t.tagInk}}; font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 11px; display: flex; align-items: center; justify-content: center">{{t.num}}</span>
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.name}}</span>
+<span style="height: 6px; border-radius: 3px; background: #E6EFF7"><span style="display: block; height: 6px; border-radius: 3px; width: {{t.w}}; background: {{t.bar}}"></span></span>
+</div>
+<span style="text-align: right; font-family: 'Spline Sans Mono', monospace; font-weight: 500">{{t.litres}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #334155">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M20 6 9 17l-5-5"></path></svg>
+<span><b style="font-weight: 600; color: #0F172A">Night leak check passed.</b> Water stopped for at least 10 minutes between 1 and 5 am.</span>
+</div>
+
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 78px; box-sizing: border-box; padding: 8px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2E8F0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg></span>Home</a>
+<a href="Insights.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #075985; font-size: 11px; font-weight: 600"><span style="width: 52px; height: 30px; border-radius: 15px; background: #E0F2FE; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"></path><path d="M11 20V5"></path><path d="M17 20v-6"></path><path d="M3 20h18"></path></svg></span>Insights</a>
+<a href="Taps.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h9a5 5 0 0 1 5 5v1"></path><path d="M7 5h6"></path><path d="M10 5v4"></path><path d="M18.5 19.5c0 1-.7 1.7-1.5 1.7s-1.5-.7-1.5-1.7c0-.9 1.5-2.5 1.5-2.5s1.5 1.6 1.5 2.5z"></path></svg></span>Taps</a>
+<a href="Rewards.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 6h3v2a3 3 0 0 1-3 3"></path><path d="M7 6H4v2a3 3 0 0 0 3 3"></path></svg></span>Rewards</a>
+<a href="Me.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>Me</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { view: 'week' };
+  renderVals() {
+    const view = this.state.view;
+    const colourFor = (l, b) => (l >= b ? '#991B1B' : (l >= 0.75 * b ? '#D97706' : '#15803D'));
+    const fmt = (n) => Math.round(n).toLocaleString('en-IN');
+    const D = {
+      day: { scale: 130, budget: 0, label: 'Today so far, in 2-hour blocks', total: '312 L', compare: 'Most of it between 6 and 10 am',
+        rows: [['0', 0], ['2', 0], ['4', 6], ['6', 118], ['8', 96], ['10', 92], ['12', 0], ['14', 0], ['16', 0], ['18', 0], ['20', 0], ['22', 0]] },
+      week: { scale: 600, budget: 540, label: 'This week', total: '2,840 L', compare: '6% less than last week · daily average 421 L',
+        rows: [['Sun', 410], ['Mon', 395], ['Tue', 420], ['Wed', 470], ['Thu', 515], ['Fri', 318], ['Sat', 312]] },
+      month: { scale: 4200, budget: 3780, label: 'This month so far', total: '11,490 L', compare: '1,240 L less than your first month',
+        rows: [['Week 1', 2910], ['Week 2', 2760], ['Week 3', 2980], ['Week 4', 2840]] },
+    }[view];
+    const bars = D.rows.map(([label, l]) => ({
+      label,
+      h: Math.max(4, Math.round((l / D.scale) * 104)) + 'px',
+      color: view === 'day' ? (l > 0 ? '#06B6D4' : '#E6EFF7') : colourFor(l, D.budget),
+      title: label + ': ' + fmt(l) + ' L',
+    }));
+    const tabs = [['day', 'Day'], ['week', 'Week'], ['month', 'Month']].map(([id, label]) => ({
+      label, pressed: view === id ? 'true' : 'false',
+      bg: view === id ? '#FFFFFF' : 'transparent', ink: view === id ? '#075985' : '#475569',
+      pick: () => this.setState({ view: id }),
+    }));
+    const tapRows = [['3', 'Kitchen sink', 909], ['2', 'Bathroom bucket tap', 682], ['–', 'Toilets and washer (main pipe)', 425], ['1', 'Bathroom basin', 398]];
+    const taps = tapRows.map(([num, name, l]) => ({
+      num, name, litres: fmt(l) + ' L', w: Math.round((l / 909) * 100) + '%',
+      bar: num === '–' ? '#94A3B8' : '#06B6D4',
+      tagBg: num === '–' ? '#E2E8F0' : '#E0F2FE', tagInk: num === '–' ? '#475569' : '#003350',
+    }));
+    const budgetPx = D.budget ? Math.round((D.budget / D.scale) * 104) : 0;
+    return {
+      tabs, bars, taps,
+      periodLabel: D.label, total: D.total, compare: D.compare,
+      barGap: view === 'day' ? '4px' : '10px',
+      showBudget: !!D.budget,
+      budgetBottom: budgetPx + 'px', budgetLabelBottom: (budgetPx + 3) + 'px',
+      budgetLabel: view === 'month' ? 'Weekly budget 3,780 L' : 'Daily budget 540 L',
+    };
+  }
+}
+</script>
+</body>
+</html>

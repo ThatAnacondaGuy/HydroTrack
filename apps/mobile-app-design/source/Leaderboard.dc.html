@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leaderboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&family=Radio+Canada+Big:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; padding: 12px 20px 24px; background: #F5F9FC; color: #0F172A; font-family: 'Radio Canada Big', system-ui, sans-serif; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; gap: 4px; margin: 0 -10px">
+<a href="Rewards.dc.html" aria-label="Back to rewards" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0F172A; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></a>
+<h1 style="margin: 0; flex: 1; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.2px">Leaderboard</h1>
+</div>
+
+<div role="group" aria-label="Who to compare with" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 3px; border-radius: 12px; background: #E6EFF7">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="height: 44px; border: 0; border-radius: 10px; background: {{t.bg}}; color: {{t.ink}}; font: 600 14px 'Radio Canada Big', sans-serif; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isSociety}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<section style="padding: 16px; border-radius: 16px; background: #075985; color: #FFFFFF; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.3px">3rd of 24 homes</h2>
+<span style="font-size: 13px; color: #E0F2FE">Green Valley Society · this month</span>
+<span style="margin-top: 8px; font-size: 13px; color: #E0F2FE">Top 3 at month end earn <b style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; color: #FFFFFF">+100 Drops</b></span>
+</section>
+
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: #334155">Ranked by litres a person a day, so big and small families compete fairly. The city norm is 135 L.</p>
+
+<ol style="list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden">
+<li aria-hidden="true" style="display: flex; justify-content: space-between; padding: 10px 14px 6px; font-size: 12px; color: #475569"><span>Home</span><span>L a person a day</span></li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px; border-top: 1px solid #EEF2F6"><span style="width: 26px; height: 26px; border-radius: 13px; background: #E0F2FE; color: #075985; font: 600 13px 'Spline Sans Mono', monospace; display: flex; align-items: center; justify-content: center; flex: none">1</span><span style="flex: 1; font-size: 15px">Neem</span><span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px">91</span></li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px; border-top: 1px solid #EEF2F6"><span style="width: 26px; height: 26px; border-radius: 13px; background: #E0F2FE; color: #075985; font: 600 13px 'Spline Sans Mono', monospace; display: flex; align-items: center; justify-content: center; flex: none">2</span><span style="flex: 1; font-size: 15px">Gulmohar</span><span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px">97</span></li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px; border-top: 1px solid #BAE6FD; border-bottom: 1px solid #BAE6FD; background: #F0F9FF"><span style="width: 26px; height: 26px; border-radius: 13px; background: #075985; color: #FFFFFF; font: 600 13px 'Spline Sans Mono', monospace; display: flex; align-items: center; justify-content: center; flex: none">3</span><span style="flex: 1; font-size: 15px; font-weight: 600">Tulsi <span style="font-weight: 400; color: #475569">(your home)</span></span><span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px; color: #075985">103</span></li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px"><span style="width: 26px; height: 26px; color: #475569; font: 600 13px 'Spline Sans Mono', monospace; display: flex; align-items: center; justify-content: center; flex: none">4</span><span style="flex: 1; font-size: 15px">Banyan</span><span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px">109</span></li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px; border-top: 1px solid #EEF2F6"><span style="width: 26px; height: 26px; color: #475569; font: 600 13px 'Spline Sans Mono', monospace; display: flex; align-items: center; justify-content: center; flex: none">5</span><span style="flex: 1; font-size: 15px">Lotus</span><span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px">114</span></li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px; border-top: 1px solid #EEF2F6"><span style="width: 26px; height: 26px; color: #475569; font: 600 13px 'Spline Sans Mono', monospace; display: flex; align-items: center; justify-content: center; flex: none">6</span><span style="flex: 1; font-size: 15px">Peepal</span><span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px">120</span></li>
+<li style="display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 14px; border-top: 1px solid #EEF2F6"><span style="width: 26px; height: 26px; color: #475569; font: 600 13px 'Spline Sans Mono', monospace; display: flex; align-items: center; justify-content: center; flex: none">7</span><span style="flex: 1; font-size: 15px">Mango</span><span style="font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-size: 14px">126</span></li>
+</ol>
+
+<p style="margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: #334155"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Others see only your nickname and litres a person. <a href="Me.dc.html" style="font-weight: 600">Leave the board in Me</a></span></p>
+</div>
+</sc-if>
+
+<sc-if value="{{isCity}}" hint-placeholder-val="{{ false }}">
+<section style="padding: 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 22px; background: #E0F2FE; color: #075985; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V8l5-3v16"></path><path d="M10 21V10l9 3v8"></path><path d="M14 15h2"></path><path d="M14 18h2"></path></svg></span>
+<h2 style="margin: 0; font-family: 'Wix Madefor Display', sans-serif; font-weight: 700; font-size: 20px">City leaderboard is planned</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #334155">It opens when your city’s water department joins. Until then, nothing about your home leaves your society’s board.</p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.4; color: #334155">
+<li>Societies ranked by litres a person a day</li>
+<li>Run with the city, using the same fair measure</li>
+<li>Drops could turn into water-bill rebates</li>
+</ul>
+<p style="margin: 0; padding: 12px; border-radius: 12px; background: #DCFCE7; color: #14532D; font-size: 13px; line-height: 1.4">Your Drops already count, so nothing you save now is lost.</p>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { scope: 'society' };
+  renderVals() {
+    const scope = this.state.scope;
+    const tabs = [['society', 'Society'], ['city', 'City']].map(([id, label]) => ({
+      label,
+      pressed: scope === id ? 'true' : 'false',
+      bg: scope === id ? '#FFFFFF' : 'transparent',
+      ink: scope === id ? '#075985' : '#475569',
+      pick: () => this.setState({ scope: id }),
+    }));
+    return { tabs, isSociety: scope === 'society', isCity: scope === 'city' };
+  }
+}
+</script>
+</body>
+</html>

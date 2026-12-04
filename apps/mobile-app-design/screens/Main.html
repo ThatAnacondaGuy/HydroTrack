@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HydroTrack home · HydroTrack app design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#075985}a:hover{color:#0C4A6E}
+::selection{background:#BAE6FD;color:#0C4A6E}
+:focus-visible{outline:2px solid #0284C7;outline-offset:2px}
+@keyframes ht-pulse{0%{box-shadow:0 0 0 0 rgba(6,182,212,.55)}100%{box-shadow:0 0 0 10px rgba(6,182,212,0)}}
+@keyframes ht-wave{from{transform:translateX(0)}to{transform:translateX(-350px)}}
+@media (prefers-reduced-motion: reduce){.ht-anim{animation:none!important;transition:none!important}}
+</style>
+<style>@media (min-width: 430px){body{background:#E2E8F0;padding:24px 0;display:flex;justify-content:center}}</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; background: #F5F9FC; color: #0F172A; font-family: &#x27;Radio Canada Big&#x27;, system-ui, sans-serif">
+<div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 12px">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: &#x27;Wix Madefor Display&#x27;, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.2px">Home</h1>
+<span style="font-size: 13px; color: #475569">4 people · 5 taps · water on</span>
+</div>
+<a href="Alerts.html" aria-label="Alerts, 2 new" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; color: #0F172A">
+<svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+<span style="position: absolute; top: 6px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; background: #DC2626; color: #FFFFFF; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span>
+</a>
+</div>
+
+<a href="Alerts.html" style="display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 14px; background: #E0F2FE; color: #003350; text-decoration: none; font-size: 13px">
+<svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#075985" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M2 14c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"></path><path d="M2 19c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"></path><path d="M12 3v6"></path><path d="M9.5 6.5 12 9l2.5-2.5"></path></svg>
+<span style="flex: 1"><b style="font-weight: 600">Water supply started</b> at 6:12 am</span>
+<svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#075985" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+
+<section aria-label="Today&#x27;s water budget" style="position: relative; height: 248px; border-radius: 16px; overflow: hidden; background: #082F49; color: #FFFFFF">
+<div class="ht-anim" style="position: absolute; left: 0; right: 0; bottom: 0; height: 105px; background: linear-gradient(180deg, #0369A1 0%, #075985 100%); transition: height 900ms cubic-bezier(0.16, 1, 0.3, 1)">
+
+<div class="ht-anim" aria-hidden="true" style="position: absolute; left: 0; top: -17px; width: 700px; height: 24px; animation: ht-wave 11s linear infinite reverse"><svg width="700" height="24" viewbox="0 0 700 24" aria-hidden="true" style="display: block"><path d="M0 12 Q 43.75 20 87.5 12 T 175 12 T 262.5 12 T 350 12 T 437.5 12 T 525 12 T 612.5 12 T 700 12 V 24 H 0 Z" fill="#0EA5E9" fill-opacity="0.45"></path></svg></div>
+<div class="ht-anim" aria-hidden="true" style="position: absolute; left: 0; top: -12px; width: 700px; height: 24px; animation: ht-wave 7s linear infinite"><svg width="700" height="24" viewbox="0 0 700 24" aria-hidden="true" style="display: block"><path d="M0 12 Q 43.75 4 87.5 12 T 175 12 T 262.5 12 T 350 12 T 437.5 12 T 525 12 T 612.5 12 T 700 12 V 24 H 0 Z" fill="#0369A1"></path><path d="M0 12 Q 43.75 4 87.5 12 T 175 12 T 262.5 12 T 350 12 T 437.5 12 T 525 12 T 612.5 12 T 700 12" fill="none" stroke="#7DD3FC" stroke-opacity="0.6" stroke-width="1.5"></path></svg></div>
+
+</div>
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; width: 12px">
+<span style="position: absolute; right: 0; bottom: 25%; width: 12px; height: 2px; border-radius: 1px; background: #BAE6FD; opacity: 0.5"></span>
+<span style="position: absolute; right: 0; bottom: 50%; width: 12px; height: 2px; border-radius: 1px; background: #BAE6FD; opacity: 0.5"></span>
+<span style="position: absolute; right: 0; bottom: 75%; width: 12px; height: 2px; border-radius: 1px; background: #BAE6FD; opacity: 0.5"></span>
+</div>
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 18px 20px 16px; display: flex; flex-direction: column">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600; color: #E0F2FE">Water left today</h2>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-size: 13px; font-weight: 600; color: #E0F2FE">42% left</span>
+</div>
+<div style="margin-top: 6px; display: flex; align-items: baseline; gap: 6px">
+<span style="font-family: &#x27;Wix Madefor Display&#x27;, sans-serif; font-weight: 800; font-size: 64px; line-height: 1; letter-spacing: -1.5px">228</span>
+<span style="font-family: &#x27;Wix Madefor Display&#x27;, sans-serif; font-weight: 700; font-size: 24px">L</span>
+</div>
+<p style="margin: 8px 0 0; font-size: 14px; color: #E0F2FE">312 of 540 L used · refills at midnight</p>
+<div style="margin-top: auto; display: flex; align-items: center">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px; background: #DCFCE7; color: #14532D; font-size: 13px; font-weight: 600; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 4px; background: #16A34A"></span>On track · tap lights green</span>
+</div>
+</div>
+</section>
+
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px">
+
+<a href="Taps.html" style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-decoration: none; color: #0F172A">
+<span class="ht-anim" style="width: 10px; height: 10px; border-radius: 5px; background: #06B6D4; animation: ht-pulse 1.6s ease-out infinite; flex: none"></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; font-weight: 600">Water running at Tap 3 · Kitchen</span>
+<span style="font-size: 12px; color: #475569"><span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace">6.2 L/min</span> · running for 4 min</span>
+</span>
+<svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+
+
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="Valve.html" style="height: 52px; border-radius: 16px; background: #075985; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; text-decoration: none">
+<svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="4"></circle><path d="M12 3v6"></path><path d="M8 3h8"></path><path d="M2 13h6"></path><path d="M16 13h6"></path></svg>
+Close water</a>
+<button type="button" aria-pressed="false" style="height: 52px; border-radius: 16px; background: #FFFFFF; border: 1px solid #CBD5E1; color: #0F172A; display: flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px &#x27;Radio Canada Big&#x27;, sans-serif; cursor: pointer">
+<svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"></path><path d="m9 12 2 2 4-4"></path></svg>
+Away mode</button>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; display: flex; flex-direction: column">
+<a href="Insights.html" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-bottom: 1px solid #EEF2F6; text-decoration: none; color: #0F172A">
+<span style="flex: 1; font-size: 14px">This week</span>
+<span style="font-size: 12px; font-weight: 600; color: #15803D">6% less than last</span>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 14px">2,840 L</span>
+<svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+<a href="Insights.html" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-bottom: 1px solid #EEF2F6; text-decoration: none; color: #0F172A">
+<span style="flex: 1; font-size: 14px">Saved this month</span>
+<span style="font-size: 12px; color: #475569">1,240 L</span>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 14px">₹62</span>
+<svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+<a href="Valve.html" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; text-decoration: none; color: #0F172A">
+<span style="flex: 1; font-size: 14px">Water quality</span>
+<span style="font-size: 12px; font-weight: 600; color: #15803D">Good · 25 °C</span>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 14px">190 ppm</span>
+<svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 6 6 6-6 6"></path></svg>
+</a>
+</div>
+
+<a href="Rewards.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: 16px; background: #DCFCE7; color: #14532D; text-decoration: none; font-size: 14px">
+<svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 22c4 0 7-2.7 7-7 0-4-3-6.5-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8 0 4.3 3 7 7 7z"></path></svg>
+<span style="flex: 1"><b style="font-weight: 600">6-day streak</b> under budget</span>
+<span style="font-family: &#x27;Spline Sans Mono&#x27;, monospace; font-weight: 600; font-size: 13px">+20 Drops</span>
+</a>
+
+</div>
+
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 78px; box-sizing: border-box; padding: 8px 8px 14px; background: #FFFFFF; border-top: 1px solid #E2E8F0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<a href="Main.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #075985; font-size: 11px; font-weight: 600"><span style="width: 52px; height: 30px; border-radius: 15px; background: #E0F2FE; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg></span>Home</a>
+<a href="Insights.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11"></path><path d="M11 20V5"></path><path d="M17 20v-6"></path><path d="M3 20h18"></path></svg></span>Insights</a>
+<a href="Taps.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h9a5 5 0 0 1 5 5v1"></path><path d="M7 5h6"></path><path d="M10 5v4"></path><path d="M18.5 19.5c0 1-.7 1.7-1.5 1.7s-1.5-.7-1.5-1.7c0-.9 1.5-2.5 1.5-2.5s1.5 1.6 1.5 2.5z"></path></svg></span>Taps</a>
+<a href="Rewards.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M17 6h3v2a3 3 0 0 1-3 3"></path><path d="M7 6H4v2a3 3 0 0 0 3 3"></path></svg></span>Rewards</a>
+<a href="Me.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 500"><span style="height: 30px; display: flex; align-items: center"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span>Me</a>
+</nav>
+</div>
+</body>
+</html>
