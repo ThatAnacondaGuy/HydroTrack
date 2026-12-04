@@ -29,6 +29,8 @@
 - It compiles for the ESP32 DevKit V1 with no warnings, and it passes a full simulated day on a computer.
 - It has not run on real hardware yet.
 
+Wiring and setup: `firmware/hub_v2/README.md`.
+
 **Order on the pipe** (water flows left to right): tank → **sensor cover** (adapter, flow sensor, adapter, tee with the probe) → union → **valve** → house.
 
 The sensors sit *before* the valve. When it shuts, they stay full of water, so the TDS probe never dries out.
